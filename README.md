@@ -1,0 +1,71 @@
+# Colchón-Matriz de 32 Parlantes (1-Bit) · Simulador, Galería 3D y Laboratorio de Pulsos
+
+Escultura sonora espacial construida sobre el **esqueleto metálico desnudo de un colchón de resortes Bonnell** (`11 × 22` resortes, `0,90 × 1,88 m`) con **32 parlantes Mylar de 36 mm (`8 Ω · 0,5 W`)** disparados únicamente con **pulsos digitales `0/1`**, sin DACs ni preamplificadores analógicos.
+
+La pieza explora la **cuantización moviéndose en el espacio**: cada parlante es un escalón físico de 1 bit, y el aire de la sala (junto con la posición del oyente) actúa como el filtro y conversor que funde nubes granulares de pulsos, ondas viajeras o reconstrucciones lo-fi de WAVs.
+
+<p align="center">
+  <img src="docs/images/colchon_vertical_36mm_mylar.jpg" alt="Colchón vertical con 32 parlantes Mylar 36mm" width="46%" />
+  <img src="docs/images/colchon_horizontal_cielo.jpg" alt="Colchón horizontal colgado a 2,30m" width="46%" />
+</p>
+
+---
+
+## Qué incluye este repositorio
+
+### 1. Tres aplicaciones web interactivas (Web Audio API + AudioWorklet + Three.js)
+
+| App | Archivo | Qué hace |
+| :--- | :--- | :--- |
+| **Editor 2D & Simulador DSP** | [`index.html`](index.html) | Mapa interactivo `11 × 22` resortes, trama *Grilla Orgánica* editable, 3 modos (Nube de Pulsos, Frecuencia/Pulsar 2D, WAV DAC C64 con Espectrograma 4 Bandas y Ola Temporal), Web MIDI y exportador `speakers_map.h` para ESP32. |
+| **Galería 3D Brutalista (Three.js)** | [`gallery3d.html`](gallery3d.html) | Recorrido 3D en tiempo real (Órbita + caminar `WASD`), colgado **Vertical** u **Horizontal a 2,30 m**, parlantes `36 mm` / `50 mm`, luz ambiente regulable, audio 3D binaural (ITD/ILD + reverb de hormigón) y **sincronización en vivo 2D ↔ 3D** vía `sync-bus.js`. |
+| **Laboratorio de Sampleo con Pulsos** | [`lab-pulsos.html`](lab-pulsos.html) | 8 estaciones didácticas que reconstruyen cualquier `.WAV`/`.MP3` usando solo `0/1` (Test-Bit 1-Bit, PWM Digi C64, Sigma-Delta PDM, DAC Espacial `$D418 → 32`, Híbrido Espacio×Tiempo 7–8 bits, Mahoney 4 resistencias, Espectrograma + Glitch VIC S.A.M., y Pianola `.c32` con **exportación binaria `.c32` y `.h`**). |
+
+<p align="center">
+  <img src="docs/images/simulador_galeria_3d.png" alt="Galería 3D Three.js" width="48%" />
+  <img src="docs/images/lab_pulsos_wav.png" alt="Laboratorio de Pulsos — Pianola .c32" width="48%" />
+</p>
+
+### 2. Documentación técnica y planos (`docs/`)
+- **[Plan Maestro de Construcción (`docs/plan_construccion_colchon_32.md`)](docs/plan_construccion_colchon_32.md):** arquitectura completa, mapa de pines ESP32-S3, BOM en Argentina, cálculo térmico y 6 fases paso a paso (de 1 parlante en protoboard hasta los 32 en sala).
+- **Diagramas vectoriales:**
+  - [`docs/circuito_8_parlantes.svg`](docs/circuito_8_parlantes.svg) — Módulo base de 8 parlantes (`74HC595` + `ULN2803A`).
+  - [`docs/comparacion_36mm_vs_50mm.svg`](docs/comparacion_36mm_vs_50mm.svg) — Escala real de parlantes Mylar `36 mm` vs `50 mm` sobre aros Bonnell.
+  - [`docs/concept_colchon_resortes.svg`](docs/concept_colchon_resortes.svg) — Estructura del colchón y anclajes duales.
+- **Renders de referencia (`docs/images/`):** vista vertical 36 mm, horizontal cielo, detalle macro y capturas de los simuladores.
+
+---
+
+## Cómo correr las aplicaciones en tu compu
+
+No requiere compilación ni dependencias de Node; solo un servidor HTTP local (necesario para `AudioWorklet` y módulos ES):
+
+```bash
+cd colchon-parlantes-sim
+python3 -m http.server 8734
+```
+
+Y abrí en tu navegador:
+- **Editor 2D:** http://localhost:8734/index.html
+- **Galería 3D:** http://localhost:8734/gallery3d.html *(si abrís ambos a la vez, se sincronizan automáticamente)*
+- **Laboratorio de Pulsos (WAV → 1-Bit):** http://localhost:8734/lab-pulsos.html
+
+---
+
+## Resumen del Kit Piloto de Escritorio (1 a 8 parlantes en protoboard)
+
+El hardware de pulsos `0/1` es **el mismo** tanto para nubes granulares espaciales como para reconstrucción lo-fi de WAVs (todo cambia por software):
+
+- **Microcontrolador:** **ESP32 SuperMini** (para arrancar hoy: solo usa 3 pines `DATA`, `CLK`, `LATCH`; para el colchón definitivo con 4 potes + USB-MIDI nativo + 16 MB Flash, escalar a **ESP32-S3 DevKitC-1 N16R8**).
+- **Shift Register (Serial → Paralelo):** **`74HC595N` (DIP-16)** — *importante: con ESP32 (3.3V) alimentar el `74HC595N` desde `3V3` del ESP32; el `ULN2803AP` dispara sin problema desde `3.3V`.* (Evitar `SO16` SMD y evitar `74HC165` que es paralelo→serial).
+- **Driver de potencia (8 canales):** **`ULN2803AP` (DIP-18)** — `Pin 9 (GND)` común con ESP32 y fuente 5V; `Pin 10 (COM)` a `+5V`.
+- **Resistencias limitadoras:** **`15 Ω · 1W` metal film `±1%` (PR01)** — 1 en serie por parlante (~174 mA pico, ~0,24W en el parlante: imposible quemarlo incluso en DC fijo).
+- **Parlantes:** **Mylar `36 mm · 8 Ω · 0,5 W`** (arrancar con 8–10 unidades; escalar a 32 sumando 3 pares más de `74HC595N` + `ULN2803AP` en cadena `QH' → SER`).
+- **Desacople y alimentación:** capacitores cerámicos `100 nF` (`104`) en la alimentación de cada `74HC595N`, `1000 µF / 16V` en el riel de `+5V`, y fuente `5V / 2A` para 8 parlantes (`5V / 10A` para los 32).
+
+---
+
+## Referencias técnicas exploradas en el diseño
+- **Jürgen Wothke (WebSID / Tiny'R'Sid):** técnicas C64 SID *digi-samples* (`$D418` 4-bit, `test-bit` 1-bit, PWM Digi, Ring Mod XOR).
+- **Pex "Mahoney" Tufvesson (2014):** *Musik Run/Stop* — tabla de calibración `LUT[256]` con pesos no uniformes.
+- **Manual original de S.A.M. (Software Automatic Mouth, C64, 1982):** síntesis formántica y artefactos de micro-huecos DMA del chip de video VIC (`LIGHTS 0/1` / `Screen Blank`).

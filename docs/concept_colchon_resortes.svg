@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="spotA" cx="50%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#2c353d" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f1317" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="spotB" cx="50%" cy="15%" r="72%">
+      <stop offset="0%" stop-color="#2b3138" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0f1317" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="spkCone" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#455a64"/>
+      <stop offset="55%" stop-color="#1c242b"/>
+      <stop offset="100%" stop-color="#0a0e12"/>
+    </radialGradient>
+    <!-- Single miniature speaker symbol -->
+    <g id="spk">
+      <circle cx="0" cy="0" r="11" fill="#10151a" stroke="#b0bec5" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="8" fill="url(#spkCone)" stroke="#546e7a" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="2.6" fill="#78909c"/>
+      <circle cx="0" cy="-11" r="1.3" fill="#ffab40"/>
+    </g>
+    <!-- Coil spring ring symbol -->
+    <g id="springRing">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#607d8b" stroke-width="1.4" opacity="0.72"/>
+      <circle cx="2" cy="2" r="12" fill="none" stroke="#455a64" stroke-width="1" opacity="0.5"/>
+    </g>
+    <style>
+      .title { fill: #f1f5f9; font-size: 21px; font-weight: 700; }
+      .sub { fill: #94a3b8; font-size: 12.5px; }
+      .panel-hdr { fill: #e2e8f0; font-size: 15px; font-weight: 700; }
+      .panel-sub { fill: #94a3b8; font-size: 11.5px; }
+      .dim { fill: #78909c; font-size: 11px; font-family: Menlo, Monaco, monospace; }
+      .cable { stroke: #90a4ae; stroke-width: 1.5; }
+      .copper { stroke: #d9822b; stroke-width: 1.1; opacity: 0.72; fill: none; }
+      .frame { fill: none; stroke: #b0bec5; stroke-width: 3.5; rx: 8; }
+      .frame-in { fill: none; stroke: #455a64; stroke-width: 1.4; rx: 5; }
+      .sil { fill: #1c242b; stroke: #475569; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect x="0" y="0" width="1320" height="820" fill="#0c1014"/>
+
+  <!-- Header -->
+  <text class="title" x="40" y="42">Concept Arquitectónico — Armazón de Colchón Suspendido (32 Parlantes)</text>
+  <text class="sub" x="40" y="63">Solo esqueleto metálico de resortes (sin tela ni espuma) · Dos direcciones espaciales y de trama para definir en /grill-me</text>
+
+  <!-- ==================== PANEL A: VERTICAL + GRILLA 4x8 ==================== -->
+  <rect x="36" y="84" width="608" height="702" rx="12" fill="url(#spotA)" stroke="#263238" stroke-width="1.5"/>
+  <text class="panel-hdr" x="58" y="114">Propuesta A — Colgado Vertical (Pantalla Acústica) · Grilla 4×8</text>
+  <text class="panel-sub" x="58" y="133">Plano frontal a altura humana · Mapeo directo X/Y (alto = frecuencia o amplitud, ancho = paneo)</text>
+
+  <!-- Ceiling & Floor lines in Panel A -->
+  <line x1="58" y1="160" x2="622" y2="160" stroke="#37474f" stroke-width="2"/>
+  <text class="dim" x="64" y="155">TECHO</text>
+  <line x1="58" y1="735" x2="622" y2="735" stroke="#37474f" stroke-width="2"/>
+  <text class="dim" x="64" y="753">PISO</text>
+
+  <!-- Suspension cables -->
+  <line class="cable" x1="205" y1="160" x2="205" y2="232"/>
+  <line class="cable" x1="405" y1="160" x2="405" y2="232"/>
+  <circle cx="205" cy="160" r="3.5" fill="#cfd8dc"/>
+  <circle cx="405" cy="160" r="3.5" fill="#cfd8dc"/>
+
+  <!-- Wall Shadow of Mattress Frame (offset right & slightly down) -->
+  <rect x="214" y="248" width="236" height="414" rx="8" fill="#070a0d" opacity="0.55"/>
+
+  <!-- Bare Mattress Spring Frame (Vertical: 236x414 px ≈ 1.00m x 1.90m) -->
+  <rect class="frame" x="187" y="232" width="236" height="414"/>
+  <rect class="frame-in" x="193" y="238" width="224" height="402"/>
+
+  <!-- Helical lattice horizontal & vertical steel wires -->
+  <g stroke="#546e7a" stroke-width="0.9" opacity="0.6">
+    <line x1="193" y1="264" x2="417" y2="264"/>
+    <line x1="193" y1="314" x2="417" y2="314"/>
+    <line x1="193" y1="364" x2="417" y2="364"/>
+    <line x1="193" y1="414" x2="417" y2="414"/>
+    <line x1="193" y1="464" x2="417" y2="464"/>
+    <line x1="193" y1="514" x2="417" y2="514"/>
+    <line x1="193" y1="564" x2="417" y2="564"/>
+    <line x1="193" y1="614" x2="417" y2="614"/>
+    <line x1="224" y1="238" x2="224" y2="640"/>
+    <line x1="278" y1="238" x2="278" y2="640"/>
+    <line x1="332" y1="238" x2="332" y2="640"/>
+    <line x1="386" y1="238" x2="386" y2="640"/>
+  </g>
+
+  <!-- Copper wire buses vertical columns -->
+  <g class="copper">
+    <line x1="224" y1="264" x2="224" y2="656"/>
+    <line x1="278" y1="264" x2="278" y2="656"/>
+    <line x1="332" y1="264" x2="332" y2="656"/>
+    <line x1="386" y1="264" x2="386" y2="656"/>
+  </g>
+
+  <!-- 4x8 Coil Springs + 32 Speakers (Regular Grid) -->
+  <!-- Columns: 224, 278, 332, 386 | Rows: 264, 314, 364, 414, 464, 514, 564, 614 -->
+  <g>
+    <!-- Row 1 -->
+    <use href="#springRing" x="224" y="264"/><use href="#springRing" x="278" y="264"/><use href="#springRing" x="332" y="264"/><use href="#springRing" x="386" y="264"/>
+    <use href="#spk" x="224" y="264"/><use href="#spk" x="278" y="264"/><use href="#spk" x="332" y="264"/><use href="#spk" x="386" y="264"/>
+    <!-- Row 2 -->
+    <use href="#springRing" x="224" y="314"/><use href="#springRing" x="278" y="314"/><use href="#springRing" x="332" y="314"/><use href="#springRing" x="386" y="314"/>
+    <use href="#spk" x="224" y="314"/><use href="#spk" x="278" y="314"/><use href="#spk" x="332" y="314"/><use href="#spk" x="386" y="314"/>
+    <!-- Row 3 -->
+    <use href="#springRing" x="224" y="364"/><use href="#springRing" x="278" y="364"/><use href="#springRing" x="332" y="364"/><use href="#springRing" x="386" y="364"/>
+    <use href="#spk" x="224" y="364"/><use href="#spk" x="278" y="364"/><use href="#spk" x="332" y="364"/><use href="#spk" x="386" y="364"/>
+    <!-- Row 4 -->
+    <use href="#springRing" x="224" y="414"/><use href="#springRing" x="278" y="414"/><use href="#springRing" x="332" y="414"/><use href="#springRing" x="386" y="414"/>
+    <use href="#spk" x="224" y="414"/><use href="#spk" x="278" y="414"/><use href="#spk" x="332" y="414"/><use href="#spk" x="386" y="414"/>
+    <!-- Row 5 -->
+    <use href="#springRing" x="224" y="464"/><use href="#springRing" x="278" y="464"/><use href="#springRing" x="332" y="464"/><use href="#springRing" x="386" y="464"/>
+    <use href="#spk" x="224" y="464"/><use href="#spk" x="278" y="464"/><use href="#spk" x="332" y="464"/><use href="#spk" x="386" y="464"/>
+    <!-- Row 6 -->
+    <use href="#springRing" x="224" y="514"/><use href="#springRing" x="278" y="514"/><use href="#springRing" x="332" y="514"/><use href="#springRing" x="386" y="514"/>
+    <use href="#spk" x="224" y="514"/><use href="#spk" x="278" y="514"/><use href="#spk" x="332" y="514"/><use href="#spk" x="386" y="514"/>
+    <!-- Row 7 -->
+    <use href="#springRing" x="224" y="564"/><use href="#springRing" x="278" y="564"/><use href="#springRing" x="332" y="564"/><use href="#springRing" x="386" y="564"/>
+    <use href="#spk" x="224" y="564"/><use href="#spk" x="278" y="564"/><use href="#spk" x="332" y="564"/><use href="#spk" x="386" y="564"/>
+    <!-- Row 8 -->
+    <use href="#springRing" x="224" y="614"/><use href="#springRing" x="278" y="614"/><use href="#springRing" x="332" y="614"/><use href="#springRing" x="386" y="614"/>
+    <use href="#spk" x="224" y="614"/><use href="#spk" x="278" y="614"/><use href="#spk" x="332" y="614"/><use href="#spk" x="386" y="614"/>
+  </g>
+
+  <!-- Compact ESP32 + Drivers Box mounted under bottom edge -->
+  <rect x="262" y="650" width="86" height="22" rx="4" fill="#111820" stroke="#4dd0e1" stroke-width="1.3"/>
+  <text x="305" y="665" fill="#80deea" font-size="9.5" font-family="Menlo, monospace" text-anchor="middle">ESP32 + 4×DRV</text>
+
+  <!-- Dimension guides Panel A -->
+  <line x1="160" y1="232" x2="160" y2="646" stroke="#546e7a" stroke-width="1" stroke-dasharray="3,3"/>
+  <text class="dim" x="150" y="442" text-anchor="end">~1,90 m</text>
+  <line x1="187" y1="214" x2="423" y2="214" stroke="#546e7a" stroke-width="1" stroke-dasharray="3,3"/>
+  <text class="dim" x="305" y="207" text-anchor="middle">~1,00 m (1 plaza / 1½)</text>
+
+  <!-- Minimalist Human Scale Silhouette (1.72m) next to mattress -->
+  <g transform="translate(532, 370)">
+    <circle class="sil" cx="0" cy="0" r="22"/>
+    <path class="sil" d="M-28,36 C-28,24 28,24 28,36 L34,160 L20,160 L15,365 L-15,365 L-20,160 L-34,160 Z"/>
+    <text class="dim" x="0" y="384" text-anchor="middle">1,72 m</text>
+  </g>
+
+
+  <!-- ==================== PANEL B: HORIZONTAL + DITHERING PATTERN ==================== -->
+  <rect x="664" y="84" width="620" height="702" rx="12" fill="url(#spotB)" stroke="#263238" stroke-width="1.5"/>
+  <text class="panel-hdr" x="686" y="114">Propuesta B — Colgado Horizontal (Cielo) + Trama "Dithering"</text>
+  <text class="panel-sub" x="686" y="133">Techo suspendido de resortes · 32 parlantes con densidad orgánica (trama de imagen / halftone)</text>
+
+  <!-- TOP SUB-VIEW: Side Elevation (Suspended Overhead) -->
+  <line x1="686" y1="160" x2="1262" y2="160" stroke="#37474f" stroke-width="2"/>
+  <text class="dim" x="692" y="155">TECHO</text>
+  <line x1="686" y1="435" x2="1262" y2="435" stroke="#37474f" stroke-width="2"/>
+  <text class="dim" x="692" y="451">PISO (Vista lateral)</text>
+
+  <!-- 4 Suspension cables (2 pairs shown in profile) -->
+  <line class="cable" x1="780" y1="160" x2="780" y2="225"/>
+  <line class="cable" x1="1170" y1="160" x2="1170" y2="225"/>
+  <circle cx="780" cy="160" r="3.5" fill="#cfd8dc"/>
+  <circle cx="1170" cy="160" r="3.5" fill="#cfd8dc"/>
+
+  <!-- Horizontal Mattress Spring Frame in Side Profile -->
+  <rect x="765" y="225" width="420" height="32" rx="4" fill="none" stroke="#b0bec5" stroke-width="2.5"/>
+  <!-- Zigzag coil springs inside side profile -->
+  <path d="M775,227 L785,255 L795,227 L805,255 L815,227 L825,255 L835,227 L845,255 L855,227 L865,255 L875,227 L885,255 L895,227 L905,255 L915,227 L925,255 L935,227 L945,255 L955,227 L965,255 L975,227 L985,255 L995,227 L1005,255 L1015,227 L1025,255 L1035,227 L1045,255 L1055,227 L1065,255 L1075,227 L1085,255 L1095,227 L1105,255 L1115,227 L1125,255 L1135,227 L1145,255 L1155,227 L1165,255 L1175,227" fill="none" stroke="#607d8b" stroke-width="1.3"/>
+  <!-- Downward-facing mini speaker profiles along bottom face (dithered spacing!) -->
+  <g fill="#263238" stroke="#cfd8dc" stroke-width="1.2">
+    <rect x="786" y="257" width="12" height="7" rx="1"/>
+    <rect x="806" y="257" width="12" height="7" rx="1"/>
+    <rect x="826" y="257" width="12" height="7" rx="1"/>
+    <rect x="852" y="257" width="12" height="7" rx="1"/>
+    <rect x="874" y="257" width="12" height="7" rx="1"/>
+    <rect x="902" y="257" width="12" height="7" rx="1"/>
+    <rect x="936" y="257" width="12" height="7" rx="1"/>
+    <rect x="968" y="257" width="12" height="7" rx="1"/>
+    <rect x="1012" y="257" width="12" height="7" rx="1"/>
+    <rect x="1064" y="257" width="12" height="7" rx="1"/>
+    <rect x="1126" y="257" width="12" height="7" rx="1"/>
+  </g>
+  <!-- Acoustic rain cone lines -->
+  <g stroke="#ffb74d" stroke-width="1" stroke-dasharray="3,4" opacity="0.45">
+    <line x1="792" y1="266" x2="770" y2="385"/>
+    <line x1="878" y1="266" x2="885" y2="385"/>
+    <line x1="974" y1="266" x2="974" y2="345"/>
+    <line x1="1070" y1="266" x2="1085" y2="385"/>
+    <line x1="1132" y1="266" x2="1158" y2="385"/>
+  </g>
+  <!-- Standing listener underneath -->
+  <g transform="translate(974, 300)">
+    <circle class="sil" cx="0" cy="0" r="14"/>
+    <path class="sil" d="M-18,22 C-18,14 18,14 18,22 L22,82 L12,82 L9,135 L-9,135 L-12,82 L-22,82 Z"/>
+  </g>
+  <text class="dim" x="1200" y="245">~2,10 m</text>
+  <text class="dim" x="1200" y="260">(o reclinado</text>
+  <text class="dim" x="1200" y="274">debajo)</text>
+
+  <!-- BOTTOM SUB-VIEW: Underside / Face View showing 32 Speakers in Dithering Pattern -->
+  <text class="panel-hdr" x="686" y="485" font-size="13.5">Vista de la cara grande — Patrón "Dithering" (32 parlantes)</text>
+  <text class="panel-sub" x="686" y="502">Trama tipo difusión de error / halftone: mayor densidad a la izquierda, dispersión hacia la derecha (aplicable vertical u horizontal)</text>
+
+  <!-- Mattress face plan view: 520 x 230 px -->
+  <rect class="frame" x="714" y="520" width="520" height="230"/>
+  <rect class="frame-in" x="720" y="526" width="508" height="218"/>
+
+  <!-- Subtle background spring grid inside plan view -->
+  <g stroke="#455a64" stroke-width="0.9" opacity="0.45" fill="none">
+    <!-- 10 cols x 4 rows of coil rings -->
+    <circle cx="748" cy="558" r="16"/><circle cx="798" cy="558" r="16"/><circle cx="848" cy="558" r="16"/><circle cx="898" cy="558" r="16"/><circle cx="948" cy="558" r="16"/><circle cx="998" cy="558" r="16"/><circle cx="1048" cy="558" r="16"/><circle cx="1098" cy="558" r="16"/><circle cx="1148" cy="558" r="16"/><circle cx="1198" cy="558" r="16"/>
+    <circle cx="748" cy="608" r="16"/><circle cx="798" cy="608" r="16"/><circle cx="848" cy="608" r="16"/><circle cx="898" cy="608" r="16"/><circle cx="948" cy="608" r="16"/><circle cx="998" cy="608" r="16"/><circle cx="1048" cy="608" r="16"/><circle cx="1098" cy="608" r="16"/><circle cx="1148" cy="608" r="16"/><circle cx="1198" cy="608" r="16"/>
+    <circle cx="748" cy="658" r="16"/><circle cx="798" cy="658" r="16"/><circle cx="848" cy="658" r="16"/><circle cx="898" cy="658" r="16"/><circle cx="948" cy="658" r="16"/><circle cx="998" cy="658" r="16"/><circle cx="1048" cy="658" r="16"/><circle cx="1098" cy="658" r="16"/><circle cx="1148" cy="658" r="16"/><circle cx="1198" cy="658" r="16"/>
+    <circle cx="748" cy="708" r="16"/><circle cx="798" cy="708" r="16"/><circle cx="848" cy="708" r="16"/><circle cx="898" cy="708" r="16"/><circle cx="948" cy="708" r="16"/><circle cx="998" cy="708" r="16"/><circle cx="1048" cy="708" r="16"/><circle cx="1098" cy="708" r="16"/><circle cx="1148" cy="708" r="16"/><circle cx="1198" cy="708" r="16"/>
+  </g>
+
+  <!-- 32 Speakers placed in an organic Floyd-Steinberg / Dithering density gradient (dense left -> sparse right) -->
+  <g>
+    <!-- Zone 1 (very dense: 12 speakers) -->
+    <use href="#spk" x="748" y="558"/><use href="#spk" x="748" y="608"/><use href="#spk" x="748" y="658"/><use href="#spk" x="748" y="708"/>
+    <use href="#spk" x="774" y="582"/><use href="#spk" x="774" y="634"/><use href="#spk" x="774" y="684"/>
+    <use href="#spk" x="798" y="558"/><use href="#spk" x="798" y="608"/><use href="#spk" x="798" y="658"/><use href="#spk" x="798" y="708"/>
+    <use href="#spk" x="824" y="632"/>
+    <!-- Zone 2 (medium-dense staggered: 10 speakers) -->
+    <use href="#spk" x="848" y="558"/><use href="#spk" x="848" y="608"/><use href="#spk" x="848" y="708"/>
+    <use href="#spk" x="874" y="658"/>
+    <use href="#spk" x="898" y="582"/><use href="#spk" x="898" y="632"/><use href="#spk" x="898" y="698"/>
+    <use href="#spk" x="932" y="558"/><use href="#spk" x="948" y="616"/><use href="#spk" x="948" y="674"/>
+    <!-- Zone 3 (medium-sparse: 6 speakers) -->
+    <use href="#spk" x="984" y="576"/><use href="#spk" x="998" y="652"/><use href="#spk" x="998" y="710"/>
+    <use href="#spk" x="1044" y="558"/><use href="#spk" x="1052" y="630"/><use href="#spk" x="1076" y="696"/>
+    <!-- Zone 4 (sparse tail: 4 speakers) -->
+    <use href="#spk" x="1108" y="588"/><use href="#spk" x="1142" y="662"/>
+    <use href="#spk" x="1184" y="566"/><use href="#spk" x="1202" y="706"/>
+  </g>
+
+  <!-- Gradient arrow indicator under plan view -->
+  <text class="dim" x="720" y="770">◀ Mayor densidad espacial (graves / cuerpo)</text>
+  <text class="dim" x="1228" y="770" text-anchor="end">Menor densidad (detalles / aire) ▶</text>
+</svg>

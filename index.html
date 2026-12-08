@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colchón-Matriz · Simulador 32 Parlantes de 1 Bit</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">32×</div>
+      <div>
+        <h1>COLCHÓN-MATRIZ · 32 PARLANTES 1-BIT</h1>
+        <p class="subtitle">Núcleo Bonnell (~242 aros) · Mylar 36 mm 0,5W · DAC Acústico C64 + Nube + Pulsar 2D</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="segmented" role="group" aria-label="Orientación del armazón">
+        <button id="btnVertical" class="active" type="button">Vertical (Pantalla)</button>
+        <button id="btnHorizontal" type="button">Horizontal (Cielo)</button>
+      </div>
+      <button id="btnExport" class="btn-ghost" type="button" title="Descarga archivo .h con las 32 coordenadas (x,y) para ESP32">Exportar Mapa ESP32 (.h)</button>
+      <span id="syncBadge2D" style="font-family:var(--mono); font-size:11px; color:var(--muted); padding:5px 9px; border-radius:7px; border:1px solid var(--border); background:#0d1217;">Sin Galería 3D</span>
+      <a href="./gallery3d.html" target="_blank" rel="noopener" style="text-decoration:none; font-size:12.5px; color:#4dd0e1; border:1px solid #4dd0e1; border-radius:7px; padding:7px 12px; background:rgba(77,208,225,0.12); font-weight:600;" title="Abre la Maqueta 3D en otra pestaña sincronizada en tiempo real">Galería 3D ↗</a>
+      <a href="./lab-pulsos.html" target="_blank" rel="noopener" style="text-decoration:none; font-size:12.5px; color:#f59e42; border:1px solid #f59e42; border-radius:7px; padding:7px 12px; background:rgba(245,158,66,0.12); font-weight:600;" title="Laboratorio interactivo ultra fácil con las 8 técnicas de pulsos">Lab Pulsos ↗</a>
+      <button id="btnPower" class="btn-power" type="button">ENCENDER AUDIO</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: INTERACTIVE BONNELL CANVAS + PATTERNS + TELEMETRY -->
+    <section class="stage-col">
+      <div class="canvas-wrap">
+        <div class="canvas-hud">
+          <div class="hud-pill">
+            <span id="audioDot" class="dot"></span>
+            <span id="audioStatus">Audio apagado</span>
+          </div>
+          <div class="hud-pill">
+            <span>Escucha: <strong id="hudDist">1,40 m</strong></span>
+            <span>·</span>
+            <span id="hudSolo">32 parlantes sumando en aire</span>
+          </div>
+        </div>
+        <canvas id="mattressCanvas" width="760" height="540"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Trama de 32 parlantes sobre los 242 aros Bonnell</span>
+          <span id="spkCountBadge" style="font-family: var(--mono); color: var(--accent);">32 / 32</span>
+        </div>
+        <div class="pattern-bar">
+          <button class="btn-chip active" data-pattern="dither_grad" type="button">Dithering Gradiente</button>
+          <button class="btn-chip" data-pattern="quasi_grid" type="button">Grilla Orgánica</button>
+          <button class="btn-chip" data-pattern="dither_radial" type="button">Dithering Radial</button>
+          <button class="btn-chip" data-pattern="dither_wave" type="button">Dithering Onda</button>
+          <button class="btn-chip" data-pattern="grid_4x8" type="button">Grilla 4×8</button>
+          <button class="btn-chip" data-pattern="random" type="button">Orgánico</button>
+          <span class="spacer"></span>
+          <button id="btnEditPattern" class="btn-chip" type="button">Editar trama (click aros)</button>
+        </div>
+        <p class="hint" style="margin-top: 8px;" id="canvasHint">
+          Arrastrá el punto celeste (tu cabeza/oído) sobre el colchón para mover la escucha espacial, o hacé click en cualquier parlante para dispararlo.
+        </p>
+      </div>
+
+      <div class="card telemetry-strip">
+        <div>
+          <div class="card-title" style="margin-bottom: 6px;">
+            <span>Suma acústica en el aire (osciloscopio)</span>
+            <span style="font-family: var(--mono); font-size: 10.5px;">R = 15 Ω · 5V</span>
+          </div>
+          <canvas id="scopeCanvas" width="420" height="56"></canvas>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Activos</div>
+            <div class="metric-val" id="mActive">0 / 32</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Corriente 5V</div>
+            <div class="metric-val" id="mAmps">0.00 A</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Por parlante</div>
+            <div class="metric-val" id="mWatts">0.00 W</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 3-MODE ENGINE + ACOUSTIC MODELING + WEB MIDI -->
+    <section class="controls-col">
+      <!-- 3 MODES -->
+      <div class="card">
+        <div class="card-title">
+          <span>Motor Sonoro ESP32 (3 Modos)</span>
+          <span style="font-family: var(--mono); color: var(--cyan);">32× 1-bit SPI</span>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="cloud" type="button">
+            <span class="m-num">MODO 1</span>
+            <span class="m-name">Nube de Pulsos</span>
+          </button>
+          <button class="mode-tab" data-mode="freq" type="button">
+            <span class="m-num">MODO 2</span>
+            <span class="m-name">Frecuencia 2D</span>
+          </button>
+          <button class="mode-tab" data-mode="wav" type="button">
+            <span class="m-num">MODO 3</span>
+            <span class="m-name">WAV DAC C64</span>
+          </button>
+        </div>
+
+        <!-- MODE 1: CLOUD -->
+        <div id="panel-cloud" class="mode-panel active">
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="cloudDensity">Densidad / Velocidad de la nube</label>
+              <output id="outCloudDensity">28 pulsos/s</output>
+            </div>
+            <input id="cloudDensity" type="range" min="0.5" max="380" step="0.5" value="28" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="cloudPulseMs">Ancho del pulso (timbre tik ↔ tok)</label>
+              <output id="outCloudPulseMs">0.90 ms</output>
+            </div>
+            <input id="cloudPulseMs" type="range" min="0.1" max="4.0" step="0.05" value="0.9" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="cloudMicroPitch">Micro-Pitch (ráfagas 2–3 ciclos)</label>
+              <output id="outCloudMicroPitch">35%</output>
+            </div>
+            <input id="cloudMicroPitch" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="cloudSpread">Dispersión espacial en el colchón</label>
+              <output id="outCloudSpread">100%</output>
+            </div>
+            <input id="cloudSpread" type="range" min="0.12" max="1" step="0.02" value="1" />
+          </div>
+        </div>
+
+        <!-- MODE 2: FREQUENCY / PULSAR 2D -->
+        <div id="panel-freq" class="mode-panel">
+          <div class="inline-row">
+            <button class="btn-chip active" data-submode="chord2d" type="button">Acorde 2D (Y = pitch)</button>
+            <button class="btn-chip" data-submode="drone" type="button">Drone Microtonal</button>
+            <button class="btn-chip" data-submode="hocket" type="button">Hocketting (Viajero)</button>
+            <button class="btn-chip" data-submode="wave2d" type="button">Onda 2D</button>
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="freqBase">Frecuencia base (velocidad de pulsos)</label>
+              <output id="outFreqBase">110 Hz (A2)</output>
+            </div>
+            <input id="freqBase" type="range" min="15" max="520" step="1" value="110" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="freqSpread">Apertura / Intervalos en el plano</label>
+              <output id="outFreqSpread">60%</output>
+            </div>
+            <input id="freqSpread" type="range" min="0" max="1" step="0.01" value="0.6" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="freqDuty">Ancho de pulso (aguja ↔ cuadrada)</label>
+              <output id="outFreqDuty">12%</output>
+            </div>
+            <input id="freqDuty" type="range" min="0.02" max="0.5" step="0.01" value="0.12" />
+          </div>
+          <p class="hint">Tip: bajá la frecuencia base a ~18 Hz para oír clicks sueltos y subila gradualmente hasta que el oído los funda en tono.</p>
+        </div>
+
+        <!-- MODE 3: WAV SPATIAL DAC (C64) -->
+        <div id="panel-wav" class="mode-panel">
+          <div class="inline-row">
+            <button class="btn-chip active" data-wavpreset="voice" type="button">Voz Formántica</button>
+            <button class="btn-chip" data-wavpreset="c64" type="button">Arpegio C64</button>
+            <button class="btn-chip" data-wavpreset="pad" type="button">Acorde Cálido</button>
+            <button class="btn-chip" data-wavpreset="beat" type="button">Ritmo</button>
+            <button id="btnWavPlay" type="button" style="margin-left:auto;">Pausar</button>
+          </div>
+
+          <div id="wavDropzone" class="dropzone">
+            Arrastrá acá tu propio archivo <strong>.WAV / .MP3</strong> (o hacé click para cargar)
+            <input id="wavFileInput" type="file" accept="audio/*" hidden />
+          </div>
+
+          <div class="inline-row">
+            <span style="font-size: 11.5px; color: var(--muted);">Mapeo DAC:</span>
+            <button class="btn-chip active" data-dacmode="dither" type="button">Dithering 5-bit</button>
+            <button class="btn-chip" data-dacmode="spectrogram" type="button">Espectrograma 2D (Y = Freq)</button>
+            <button class="btn-chip" data-dacmode="thermometer" type="button">Termómetro (Eje Y)</button>
+            <button class="btn-chip" data-dacmode="sigma_delta" type="button">1-bit Sigma-Delta</button>
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="wavTemporalMs">Dispersión Temporal (fiel ↔ ola viajando por el colchón)</label>
+              <output id="outWavTemporalMs">0 ms (sincronizado)</output>
+            </div>
+            <input id="wavTemporalMs" type="range" min="0" max="140" step="1" value="0" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="wavDacRate">Frecuencia de refresco SPI (calidad ↔ aliasing C64)</label>
+              <output id="outWavDacRate">16.0 kHz</output>
+            </div>
+            <input id="wavDacRate" type="range" min="3500" max="24000" step="250" value="16000" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="wavDrive">Ganancia / Drive hacia los 32 bits</label>
+              <output id="outWavDrive">1.10×</output>
+            </div>
+            <input id="wavDrive" type="range" min="0.4" max="2.2" step="0.05" value="1.1" />
+          </div>
+
+          <p class="hint">Probá <strong>Espectrograma 2D</strong> y arrastrá el punto celeste <strong>OÍDO</strong> de abajo hacia arriba (con distancia ~0,25 m) para recorrer físicamente de graves a agudos.</p>
+        </div>
+      </div>
+
+      <!-- ACOUSTIC PHYSICAL MODELING -->
+      <div class="card">
+        <div class="card-title">
+          <span>Modelado Acústico Físico</span>
+          <div class="inline-row">
+            <button id="btnNear" class="btn-chip" type="button">Pegar oreja (0,05 m)</button>
+            <button id="btnFar" class="btn-chip active" type="button">Escucha 1,5 m</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="listenerDist">Distancia de escucha al plano del colchón</label>
+              <output id="outListenerDist">1.40 m</output>
+            </div>
+            <input id="listenerDist" type="range" min="0.04" max="2.5" step="0.02" value="1.4" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="mylarMix">Coloración parlante Mylar 36 mm (0,5W)</label>
+              <output id="outMylarMix">75%</output>
+            </div>
+            <input id="mylarMix" type="range" min="0" max="1" step="0.01" value="0.75" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="springMix">Reverb mecánica de resortes Bonnell</label>
+              <output id="outSpringMix">38%</output>
+            </div>
+            <input id="springMix" type="range" min="0" max="1" step="0.01" value="0.38" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-hdr">
+              <label for="masterGain">Volumen Master</label>
+              <output id="outMasterGain">70%</output>
+            </div>
+            <input id="masterGain" type="range" min="0" max="1.2" step="0.01" value="0.7" />
+          </div>
+        </div>
+      </div>
+
+      <!-- WEB MIDI + TEST KEYBOARD -->
+      <div class="card">
+        <div class="card-title">
+          <span>Control Web MIDI + Teclado de prueba</span>
+          <select id="midiSelect" aria-label="Dispositivo MIDI">
+            <option value="">Detectando MIDI…</option>
+          </select>
+        </div>
+        <div class="midi-log">
+          <span id="midiStatus">Esperando controlador MIDI (Notas + CC1 / CC74 / CC91)</span>
+          <span id="midiLast">—</span>
+        </div>
+        <div class="kbd-strip" id="kbdStrip" aria-label="Teclas de prueba"></div>
+        <p class="hint" style="margin-top:6px;">
+          Teclado de la compu: <strong>Z X C V B N M ,</strong> dispara nodos (Modo 1), notas (Modo 2) o pitch del WAV (Modo 3).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

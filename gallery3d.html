@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colchón-Matriz 3D · Galería Brutalista (Three.js)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1014;
+      --panel: rgba(15, 20, 26, 0.82);
+      --border: rgba(148, 163, 184, 0.22);
+      --border-hi: rgba(245, 158, 66, 0.75);
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #f59e42;
+      --cyan: #4dd0e1;
+      --green: #34d399;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Floating minimal museum HUD */
+    .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-card {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .title-block p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: rgba(8, 11, 15, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    button, a.btn-link {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 11px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    button:hover, a.btn-link:hover {
+      border-color: rgba(226, 232, 240, 0.45);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .segmented button.active {
+      background: rgba(245, 158, 66, 0.18);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 66, 0.55);
+    }
+
+    .btn-audio {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0d1014;
+      font-weight: 700;
+    }
+
+    .btn-audio:hover {
+      background: #ffad56;
+      border-color: #ffad56;
+    }
+
+    .btn-audio.on {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Bottom Dock */
+    .hud-bottom {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .dock-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip.active {
+      background: rgba(77, 208, 225, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      background: rgba(8, 11, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .slider-inline input[type="range"] {
+      width: 92px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .telemetry-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .telemetry-pill strong {
+      color: var(--cyan);
+    }
+
+    .walk-hint {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 16, 20, 0.88);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      z-index: 12;
+      display: none;
+      pointer-events: none;
+    }
+
+    .walk-hint.visible {
+      display: block;
+    }
+
+    .hud-hidden .hud-top,
+    .hud-hidden .hud-bottom {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .hud-toggle-fab {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: none;
+    }
+
+    .hud-hidden .hud-toggle-fab {
+      display: inline-flex;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0c1014;
+      display: grid;
+      place-items: center;
+      z-index: 50;
+      transition: opacity 0.35s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-box {
+      text-align: center;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    .loading-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading" class="loading-overlay">
+    <div class="loading-box">
+      <strong>Construyendo Galería 3D &amp; Núcleo Bonnell…</strong>
+      <span>Generando 220 resortes bicónicos, 32 parlantes Mylar y sombras PBR</span>
+    </div>
+  </div>
+
+  <canvas id="viewport"></canvas>
+
+  <div id="walkHint" class="walk-hint">
+    Modo Caminar: W A S D para moverte · Arrastrá con el mouse para mirar · E/Q altura · Esc para soltar
+  </div>
+
+  <!-- TOP HUD -->
+  <div class="hud-top">
+    <div class="hud-card title-block">
+      <h1>COLCHÓN-MATRIZ · GALERÍA 3D</h1>
+      <p id="specLine">Bonnell 0,90 × 1,88 m · 32× Mylar 36 mm · Grilla Orgánica</p>
+    </div>
+
+    <div class="hud-card top-controls">
+      <div class="segmented" role="group" aria-label="Orientación del colchón">
+        <button id="btnVert" class="active" type="button">Vertical (Pantalla)</button>
+        <button id="btnHoriz" type="button">Horizontal (Cielo)</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Tamaño de parlantes Mylar">
+        <button id="btn36" class="active" type="button">Mylar 36 mm</button>
+        <button id="btn50" type="button">Mylar 50 mm</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Modo de navegación">
+        <button id="btnOrbit" class="active" type="button">Orbitar</button>
+        <button id="btnWalk" type="button">Caminar (WASD)</button>
+      </div>
+
+      <button id="btnAudio3D" class="btn-audio" type="button">SONIDO 3D</button>
+      <span id="syncBadge3D" style="font-family:var(--mono); font-size:11px; color:var(--muted); padding:5px 9px; border-radius:7px; border:1px solid var(--border); background:rgba(8,11,15,0.65);">Sin Editor 2D</span>
+      <button id="btnHideHud" type="button" title="Ocultar controles (tecla H)">Ocultar UI</button>
+      <a class="btn-link" href="./index.html" target="_blank" rel="noopener" title="Abre el Editor 2D en otra pestaña sincronizada en tiempo real">Editor 2D ↗</a>
+      <a class="btn-link" href="./lab-pulsos.html" target="_blank" rel="noopener" style="color:var(--accent); border-color:rgba(245,158,66,0.55);" title="Laboratorio ultra fácil de las 8 técnicas">Lab Pulsos ↗</a>
+    </div>
+  </div>
+  <button id="btnShowHud" class="hud-toggle-fab" type="button">Mostrar UI (H)</button>
+
+  <!-- BOTTOM HUD -->
+  <div class="hud-bottom">
+    <div class="hud-card dock-group">
+      <span style="font-size:11px; color:var(--muted); font-family:var(--mono); margin-right:2px;">CÁMARA:</span>
+      <button class="chip active" data-cam="photo" type="button">Encuadre Foto</button>
+      <button class="chip" data-cam="macro" type="button">Macro Mylar</button>
+      <button class="chip" data-cam="under" type="button">Debajo (Cielo)</button>
+      <button class="chip" data-cam="back" type="button">Espalda / Sombras</button>
+
+      <span style="width:1px; height:18px; background:var(--border); margin:0 4px;"></span>
+
+      <span style="font-size:11px; color:var(--muted); font-family:var(--mono);">TRAMA:</span>
+      <button class="chip active" data-pat="quasi_grid" type="button">Grilla Orgánica</button>
+      <button class="chip" data-pat="grid_4x8" type="button">Grilla 4×8</button>
+      <button class="chip" data-pat="dither_grad" type="button">Dithering</button>
+    </div>
+
+    <div class="hud-card dock-group">
+      <div class="segmented" id="audioModeSeg" role="group" aria-label="Modo de audio 3D">
+        <button class="active" data-amode="cloud" type="button">Nube</button>
+        <button data-amode="freq" type="button">Frecuencia 2D</button>
+        <button data-amode="wav" type="button">WAV C64</button>
+      </div>
+
+      <button id="btnWav3D" type="button" title="Cargá un WAV/MP3 propio (o arrastralo sobre la escena 3D)">Subir WAV</button>
+      <input id="wavFile3D" type="file" accept="audio/*" hidden />
+
+      <label class="slider-inline" title="Ángulo del foco de galería (mueve la sombra en tiempo real)">
+        Foco
+        <input id="spotAngle" type="range" min="-1.8" max="2.4" step="0.05" value="1.25" />
+      </label>
+
+      <label class="slider-inline" title="Luz ambiental de la sala (0% = apagada, solo focos)">
+        Amb.
+        <input id="ambientLevel" type="range" min="0" max="1" step="0.02" value="0.06" />
+      </label>
+
+      <div class="telemetry-pill">
+        <span>Dist: <strong id="telDist">2,35 m</strong></span>
+        <span>Campo: <strong id="telRoom">50% dir / 50% sala</strong></span>
+        <span>Ojo: <strong id="telEye">1,55 m</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./gallery3d.js"></script>
+</body>
+</html>

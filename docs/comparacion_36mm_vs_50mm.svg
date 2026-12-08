@@ -1,0 +1,682 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" width="1160" height="760" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="mylar36" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.95"/>
+      <stop offset="32%" stop-color="#9a6b3f" stop-opacity="0.9"/>
+      <stop offset="58%" stop-color="#cbd5e1" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.95"/>
+    </radialGradient>
+    <g id="spk36">
+      <circle cx="0" cy="0" r="5.1" fill="url(#mylar36)" stroke="#f1f5f9" stroke-width="0.95"/>
+      <circle cx="0" cy="0" r="1.8" fill="none" stroke="#d9822b" stroke-width="0.95"/>
+    </g>
+    <g id="spk50">
+      <circle cx="0" cy="0" r="7.1" fill="url(#mylar36)" stroke="#f1f5f9" stroke-width="1.15"/>
+      <circle cx="0" cy="0" r="2.5" fill="none" stroke="#d9822b" stroke-width="1.15"/>
+    </g>
+    <style>
+      .title { fill: #f1f5f9; font-size: 19px; font-weight: 700; }
+      .sub { fill: #94a3b8; font-size: 12px; }
+      .hdr { fill: #e2e8f0; font-size: 14.5px; font-weight: 700; }
+      .note { fill: #94a3b8; font-size: 11.5px; }
+      .mono { fill: #fbbf24; font-size: 11.5px; font-family: Menlo, Monaco, monospace; }
+      .frame { fill: none; stroke: #90a4ae; stroke-width: 3; rx: 8; }
+      .coil { fill: none; stroke: #4b5d6c; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1160" height="760" fill="#0d1116"/>
+  <text class="title" x="36" y="40">Comparación a Escala Exacta (mm) — Grilla Orgánica sobre Bonnell (11 × 22 aros de 80 mm)</text>
+  <text class="sub" x="36" y="61">Proporción real al milímetro: aro Bonnell = 80 mm · Mylar 36 mm = 45% del aro (20% del área) · Mylar 50 mm = 62,5% del aro (39% del área)</text>
+
+  <rect x="36" y="82" width="420" height="644" rx="10" fill="#131920" stroke="#263340"/>
+  <text class="hdr" x="56" y="110">Mylar 36 mm · 0,5W (Escala exacta 1:1)</text>
+  <text class="mono" x="56" y="128">Ø 36 mm / aro 80 mm = 45% · Ultra liviano y sutil</text>
+  <rect class="frame" x="108" y="152" width="276" height="540"/>
+  <g transform="translate(126, 170)">
+    <circle class="coil" cx="0" cy="0" r="11.4"/>
+    <circle class="coil" cx="24" cy="0" r="11.4"/>
+    <circle class="coil" cx="48" cy="0" r="11.4"/>
+    <circle class="coil" cx="72" cy="0" r="11.4"/>
+    <circle class="coil" cx="96" cy="0" r="11.4"/>
+    <circle class="coil" cx="120" cy="0" r="11.4"/>
+    <circle class="coil" cx="144" cy="0" r="11.4"/>
+    <circle class="coil" cx="168" cy="0" r="11.4"/>
+    <circle class="coil" cx="192" cy="0" r="11.4"/>
+    <circle class="coil" cx="216" cy="0" r="11.4"/>
+    <circle class="coil" cx="240" cy="0" r="11.4"/>
+    <circle class="coil" cx="0" cy="24" r="11.4"/>
+    <circle class="coil" cx="24" cy="24" r="11.4"/>
+    <circle class="coil" cx="48" cy="24" r="11.4"/>
+    <circle class="coil" cx="72" cy="24" r="11.4"/>
+    <circle class="coil" cx="96" cy="24" r="11.4"/>
+    <circle class="coil" cx="120" cy="24" r="11.4"/>
+    <circle class="coil" cx="144" cy="24" r="11.4"/>
+    <circle class="coil" cx="168" cy="24" r="11.4"/>
+    <circle class="coil" cx="192" cy="24" r="11.4"/>
+    <circle class="coil" cx="216" cy="24" r="11.4"/>
+    <circle class="coil" cx="240" cy="24" r="11.4"/>
+    <circle class="coil" cx="0" cy="48" r="11.4"/>
+    <circle class="coil" cx="24" cy="48" r="11.4"/>
+    <circle class="coil" cx="48" cy="48" r="11.4"/>
+    <circle class="coil" cx="72" cy="48" r="11.4"/>
+    <circle class="coil" cx="96" cy="48" r="11.4"/>
+    <circle class="coil" cx="120" cy="48" r="11.4"/>
+    <circle class="coil" cx="144" cy="48" r="11.4"/>
+    <circle class="coil" cx="168" cy="48" r="11.4"/>
+    <circle class="coil" cx="192" cy="48" r="11.4"/>
+    <circle class="coil" cx="216" cy="48" r="11.4"/>
+    <circle class="coil" cx="240" cy="48" r="11.4"/>
+    <circle class="coil" cx="0" cy="72" r="11.4"/>
+    <circle class="coil" cx="24" cy="72" r="11.4"/>
+    <circle class="coil" cx="48" cy="72" r="11.4"/>
+    <circle class="coil" cx="72" cy="72" r="11.4"/>
+    <circle class="coil" cx="96" cy="72" r="11.4"/>
+    <circle class="coil" cx="120" cy="72" r="11.4"/>
+    <circle class="coil" cx="144" cy="72" r="11.4"/>
+    <circle class="coil" cx="168" cy="72" r="11.4"/>
+    <circle class="coil" cx="192" cy="72" r="11.4"/>
+    <circle class="coil" cx="216" cy="72" r="11.4"/>
+    <circle class="coil" cx="240" cy="72" r="11.4"/>
+    <circle class="coil" cx="0" cy="96" r="11.4"/>
+    <circle class="coil" cx="24" cy="96" r="11.4"/>
+    <circle class="coil" cx="48" cy="96" r="11.4"/>
+    <circle class="coil" cx="72" cy="96" r="11.4"/>
+    <circle class="coil" cx="96" cy="96" r="11.4"/>
+    <circle class="coil" cx="120" cy="96" r="11.4"/>
+    <circle class="coil" cx="144" cy="96" r="11.4"/>
+    <circle class="coil" cx="168" cy="96" r="11.4"/>
+    <circle class="coil" cx="192" cy="96" r="11.4"/>
+    <circle class="coil" cx="216" cy="96" r="11.4"/>
+    <circle class="coil" cx="240" cy="96" r="11.4"/>
+    <circle class="coil" cx="0" cy="120" r="11.4"/>
+    <circle class="coil" cx="24" cy="120" r="11.4"/>
+    <circle class="coil" cx="48" cy="120" r="11.4"/>
+    <circle class="coil" cx="72" cy="120" r="11.4"/>
+    <circle class="coil" cx="96" cy="120" r="11.4"/>
+    <circle class="coil" cx="120" cy="120" r="11.4"/>
+    <circle class="coil" cx="144" cy="120" r="11.4"/>
+    <circle class="coil" cx="168" cy="120" r="11.4"/>
+    <circle class="coil" cx="192" cy="120" r="11.4"/>
+    <circle class="coil" cx="216" cy="120" r="11.4"/>
+    <circle class="coil" cx="240" cy="120" r="11.4"/>
+    <circle class="coil" cx="0" cy="144" r="11.4"/>
+    <circle class="coil" cx="24" cy="144" r="11.4"/>
+    <circle class="coil" cx="48" cy="144" r="11.4"/>
+    <circle class="coil" cx="72" cy="144" r="11.4"/>
+    <circle class="coil" cx="96" cy="144" r="11.4"/>
+    <circle class="coil" cx="120" cy="144" r="11.4"/>
+    <circle class="coil" cx="144" cy="144" r="11.4"/>
+    <circle class="coil" cx="168" cy="144" r="11.4"/>
+    <circle class="coil" cx="192" cy="144" r="11.4"/>
+    <circle class="coil" cx="216" cy="144" r="11.4"/>
+    <circle class="coil" cx="240" cy="144" r="11.4"/>
+    <circle class="coil" cx="0" cy="168" r="11.4"/>
+    <circle class="coil" cx="24" cy="168" r="11.4"/>
+    <circle class="coil" cx="48" cy="168" r="11.4"/>
+    <circle class="coil" cx="72" cy="168" r="11.4"/>
+    <circle class="coil" cx="96" cy="168" r="11.4"/>
+    <circle class="coil" cx="120" cy="168" r="11.4"/>
+    <circle class="coil" cx="144" cy="168" r="11.4"/>
+    <circle class="coil" cx="168" cy="168" r="11.4"/>
+    <circle class="coil" cx="192" cy="168" r="11.4"/>
+    <circle class="coil" cx="216" cy="168" r="11.4"/>
+    <circle class="coil" cx="240" cy="168" r="11.4"/>
+    <circle class="coil" cx="0" cy="192" r="11.4"/>
+    <circle class="coil" cx="24" cy="192" r="11.4"/>
+    <circle class="coil" cx="48" cy="192" r="11.4"/>
+    <circle class="coil" cx="72" cy="192" r="11.4"/>
+    <circle class="coil" cx="96" cy="192" r="11.4"/>
+    <circle class="coil" cx="120" cy="192" r="11.4"/>
+    <circle class="coil" cx="144" cy="192" r="11.4"/>
+    <circle class="coil" cx="168" cy="192" r="11.4"/>
+    <circle class="coil" cx="192" cy="192" r="11.4"/>
+    <circle class="coil" cx="216" cy="192" r="11.4"/>
+    <circle class="coil" cx="240" cy="192" r="11.4"/>
+    <circle class="coil" cx="0" cy="216" r="11.4"/>
+    <circle class="coil" cx="24" cy="216" r="11.4"/>
+    <circle class="coil" cx="48" cy="216" r="11.4"/>
+    <circle class="coil" cx="72" cy="216" r="11.4"/>
+    <circle class="coil" cx="96" cy="216" r="11.4"/>
+    <circle class="coil" cx="120" cy="216" r="11.4"/>
+    <circle class="coil" cx="144" cy="216" r="11.4"/>
+    <circle class="coil" cx="168" cy="216" r="11.4"/>
+    <circle class="coil" cx="192" cy="216" r="11.4"/>
+    <circle class="coil" cx="216" cy="216" r="11.4"/>
+    <circle class="coil" cx="240" cy="216" r="11.4"/>
+    <circle class="coil" cx="0" cy="240" r="11.4"/>
+    <circle class="coil" cx="24" cy="240" r="11.4"/>
+    <circle class="coil" cx="48" cy="240" r="11.4"/>
+    <circle class="coil" cx="72" cy="240" r="11.4"/>
+    <circle class="coil" cx="96" cy="240" r="11.4"/>
+    <circle class="coil" cx="120" cy="240" r="11.4"/>
+    <circle class="coil" cx="144" cy="240" r="11.4"/>
+    <circle class="coil" cx="168" cy="240" r="11.4"/>
+    <circle class="coil" cx="192" cy="240" r="11.4"/>
+    <circle class="coil" cx="216" cy="240" r="11.4"/>
+    <circle class="coil" cx="240" cy="240" r="11.4"/>
+    <circle class="coil" cx="0" cy="264" r="11.4"/>
+    <circle class="coil" cx="24" cy="264" r="11.4"/>
+    <circle class="coil" cx="48" cy="264" r="11.4"/>
+    <circle class="coil" cx="72" cy="264" r="11.4"/>
+    <circle class="coil" cx="96" cy="264" r="11.4"/>
+    <circle class="coil" cx="120" cy="264" r="11.4"/>
+    <circle class="coil" cx="144" cy="264" r="11.4"/>
+    <circle class="coil" cx="168" cy="264" r="11.4"/>
+    <circle class="coil" cx="192" cy="264" r="11.4"/>
+    <circle class="coil" cx="216" cy="264" r="11.4"/>
+    <circle class="coil" cx="240" cy="264" r="11.4"/>
+    <circle class="coil" cx="0" cy="288" r="11.4"/>
+    <circle class="coil" cx="24" cy="288" r="11.4"/>
+    <circle class="coil" cx="48" cy="288" r="11.4"/>
+    <circle class="coil" cx="72" cy="288" r="11.4"/>
+    <circle class="coil" cx="96" cy="288" r="11.4"/>
+    <circle class="coil" cx="120" cy="288" r="11.4"/>
+    <circle class="coil" cx="144" cy="288" r="11.4"/>
+    <circle class="coil" cx="168" cy="288" r="11.4"/>
+    <circle class="coil" cx="192" cy="288" r="11.4"/>
+    <circle class="coil" cx="216" cy="288" r="11.4"/>
+    <circle class="coil" cx="240" cy="288" r="11.4"/>
+    <circle class="coil" cx="0" cy="312" r="11.4"/>
+    <circle class="coil" cx="24" cy="312" r="11.4"/>
+    <circle class="coil" cx="48" cy="312" r="11.4"/>
+    <circle class="coil" cx="72" cy="312" r="11.4"/>
+    <circle class="coil" cx="96" cy="312" r="11.4"/>
+    <circle class="coil" cx="120" cy="312" r="11.4"/>
+    <circle class="coil" cx="144" cy="312" r="11.4"/>
+    <circle class="coil" cx="168" cy="312" r="11.4"/>
+    <circle class="coil" cx="192" cy="312" r="11.4"/>
+    <circle class="coil" cx="216" cy="312" r="11.4"/>
+    <circle class="coil" cx="240" cy="312" r="11.4"/>
+    <circle class="coil" cx="0" cy="336" r="11.4"/>
+    <circle class="coil" cx="24" cy="336" r="11.4"/>
+    <circle class="coil" cx="48" cy="336" r="11.4"/>
+    <circle class="coil" cx="72" cy="336" r="11.4"/>
+    <circle class="coil" cx="96" cy="336" r="11.4"/>
+    <circle class="coil" cx="120" cy="336" r="11.4"/>
+    <circle class="coil" cx="144" cy="336" r="11.4"/>
+    <circle class="coil" cx="168" cy="336" r="11.4"/>
+    <circle class="coil" cx="192" cy="336" r="11.4"/>
+    <circle class="coil" cx="216" cy="336" r="11.4"/>
+    <circle class="coil" cx="240" cy="336" r="11.4"/>
+    <circle class="coil" cx="0" cy="360" r="11.4"/>
+    <circle class="coil" cx="24" cy="360" r="11.4"/>
+    <circle class="coil" cx="48" cy="360" r="11.4"/>
+    <circle class="coil" cx="72" cy="360" r="11.4"/>
+    <circle class="coil" cx="96" cy="360" r="11.4"/>
+    <circle class="coil" cx="120" cy="360" r="11.4"/>
+    <circle class="coil" cx="144" cy="360" r="11.4"/>
+    <circle class="coil" cx="168" cy="360" r="11.4"/>
+    <circle class="coil" cx="192" cy="360" r="11.4"/>
+    <circle class="coil" cx="216" cy="360" r="11.4"/>
+    <circle class="coil" cx="240" cy="360" r="11.4"/>
+    <circle class="coil" cx="0" cy="384" r="11.4"/>
+    <circle class="coil" cx="24" cy="384" r="11.4"/>
+    <circle class="coil" cx="48" cy="384" r="11.4"/>
+    <circle class="coil" cx="72" cy="384" r="11.4"/>
+    <circle class="coil" cx="96" cy="384" r="11.4"/>
+    <circle class="coil" cx="120" cy="384" r="11.4"/>
+    <circle class="coil" cx="144" cy="384" r="11.4"/>
+    <circle class="coil" cx="168" cy="384" r="11.4"/>
+    <circle class="coil" cx="192" cy="384" r="11.4"/>
+    <circle class="coil" cx="216" cy="384" r="11.4"/>
+    <circle class="coil" cx="240" cy="384" r="11.4"/>
+    <circle class="coil" cx="0" cy="408" r="11.4"/>
+    <circle class="coil" cx="24" cy="408" r="11.4"/>
+    <circle class="coil" cx="48" cy="408" r="11.4"/>
+    <circle class="coil" cx="72" cy="408" r="11.4"/>
+    <circle class="coil" cx="96" cy="408" r="11.4"/>
+    <circle class="coil" cx="120" cy="408" r="11.4"/>
+    <circle class="coil" cx="144" cy="408" r="11.4"/>
+    <circle class="coil" cx="168" cy="408" r="11.4"/>
+    <circle class="coil" cx="192" cy="408" r="11.4"/>
+    <circle class="coil" cx="216" cy="408" r="11.4"/>
+    <circle class="coil" cx="240" cy="408" r="11.4"/>
+    <circle class="coil" cx="0" cy="432" r="11.4"/>
+    <circle class="coil" cx="24" cy="432" r="11.4"/>
+    <circle class="coil" cx="48" cy="432" r="11.4"/>
+    <circle class="coil" cx="72" cy="432" r="11.4"/>
+    <circle class="coil" cx="96" cy="432" r="11.4"/>
+    <circle class="coil" cx="120" cy="432" r="11.4"/>
+    <circle class="coil" cx="144" cy="432" r="11.4"/>
+    <circle class="coil" cx="168" cy="432" r="11.4"/>
+    <circle class="coil" cx="192" cy="432" r="11.4"/>
+    <circle class="coil" cx="216" cy="432" r="11.4"/>
+    <circle class="coil" cx="240" cy="432" r="11.4"/>
+    <circle class="coil" cx="0" cy="456" r="11.4"/>
+    <circle class="coil" cx="24" cy="456" r="11.4"/>
+    <circle class="coil" cx="48" cy="456" r="11.4"/>
+    <circle class="coil" cx="72" cy="456" r="11.4"/>
+    <circle class="coil" cx="96" cy="456" r="11.4"/>
+    <circle class="coil" cx="120" cy="456" r="11.4"/>
+    <circle class="coil" cx="144" cy="456" r="11.4"/>
+    <circle class="coil" cx="168" cy="456" r="11.4"/>
+    <circle class="coil" cx="192" cy="456" r="11.4"/>
+    <circle class="coil" cx="216" cy="456" r="11.4"/>
+    <circle class="coil" cx="240" cy="456" r="11.4"/>
+    <circle class="coil" cx="0" cy="480" r="11.4"/>
+    <circle class="coil" cx="24" cy="480" r="11.4"/>
+    <circle class="coil" cx="48" cy="480" r="11.4"/>
+    <circle class="coil" cx="72" cy="480" r="11.4"/>
+    <circle class="coil" cx="96" cy="480" r="11.4"/>
+    <circle class="coil" cx="120" cy="480" r="11.4"/>
+    <circle class="coil" cx="144" cy="480" r="11.4"/>
+    <circle class="coil" cx="168" cy="480" r="11.4"/>
+    <circle class="coil" cx="192" cy="480" r="11.4"/>
+    <circle class="coil" cx="216" cy="480" r="11.4"/>
+    <circle class="coil" cx="240" cy="480" r="11.4"/>
+    <circle class="coil" cx="0" cy="504" r="11.4"/>
+    <circle class="coil" cx="24" cy="504" r="11.4"/>
+    <circle class="coil" cx="48" cy="504" r="11.4"/>
+    <circle class="coil" cx="72" cy="504" r="11.4"/>
+    <circle class="coil" cx="96" cy="504" r="11.4"/>
+    <circle class="coil" cx="120" cy="504" r="11.4"/>
+    <circle class="coil" cx="144" cy="504" r="11.4"/>
+    <circle class="coil" cx="168" cy="504" r="11.4"/>
+    <circle class="coil" cx="192" cy="504" r="11.4"/>
+    <circle class="coil" cx="216" cy="504" r="11.4"/>
+    <circle class="coil" cx="240" cy="504" r="11.4"/>
+    <line x1="24" y1="24" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="48" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="24" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="48" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="96" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="72" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="120" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="192" y1="96" x2="192" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="0" y1="192" x2="0" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="168" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="144" y1="168" x2="144" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="240" y1="144" x2="240" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="24" y1="216" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="240" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="264" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="240" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="312" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="336" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="288" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="192" y1="336" x2="192" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="0" y1="384" x2="0" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="360" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="144" y1="408" x2="144" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="240" y1="384" x2="240" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="24" y1="456" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="432" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="432" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="408" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="480" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="504" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="480" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="504" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <use href="#spk36" x="24" y="24"/>
+    <use href="#spk36" x="72" y="48"/>
+    <use href="#spk36" x="168" y="24"/>
+    <use href="#spk36" x="216" y="48"/>
+    <use href="#spk36" x="48" y="96"/>
+    <use href="#spk36" x="96" y="72"/>
+    <use href="#spk36" x="120" y="120"/>
+    <use href="#spk36" x="192" y="96"/>
+    <use href="#spk36" x="0" y="192"/>
+    <use href="#spk36" x="120" y="168"/>
+    <use href="#spk36" x="144" y="168"/>
+    <use href="#spk36" x="240" y="144"/>
+    <use href="#spk36" x="24" y="216"/>
+    <use href="#spk36" x="72" y="240"/>
+    <use href="#spk36" x="168" y="264"/>
+    <use href="#spk36" x="216" y="240"/>
+    <use href="#spk36" x="48" y="312"/>
+    <use href="#spk36" x="96" y="336"/>
+    <use href="#spk36" x="120" y="288"/>
+    <use href="#spk36" x="192" y="336"/>
+    <use href="#spk36" x="0" y="384"/>
+    <use href="#spk36" x="120" y="360"/>
+    <use href="#spk36" x="144" y="408"/>
+    <use href="#spk36" x="240" y="384"/>
+    <use href="#spk36" x="24" y="456"/>
+    <use href="#spk36" x="72" y="432"/>
+    <use href="#spk36" x="168" y="432"/>
+    <use href="#spk36" x="216" y="408"/>
+    <use href="#spk36" x="48" y="480"/>
+    <use href="#spk36" x="96" y="504"/>
+    <use href="#spk36" x="120" y="480"/>
+    <use href="#spk36" x="216" y="504"/>
+  </g>
+  <rect x="218" y="694" width="56" height="14" rx="3" fill="#0d1116" stroke="#4dd0e1" stroke-width="1"/>
+
+  <rect x="476" y="82" width="420" height="644" rx="10" fill="#131920" stroke="#263340"/>
+  <text class="hdr" x="496" y="110">Mylar 50 mm · 0,5W–1W (Como la foto v4)</text>
+  <text class="mono" x="496" y="128">Ø 50 mm / aro 80 mm = 62,5% · Más presencia y cuerpo</text>
+  <rect class="frame" x="548" y="152" width="276" height="540"/>
+  <g transform="translate(566, 170)">
+    <circle class="coil" cx="0" cy="0" r="11.4"/>
+    <circle class="coil" cx="24" cy="0" r="11.4"/>
+    <circle class="coil" cx="48" cy="0" r="11.4"/>
+    <circle class="coil" cx="72" cy="0" r="11.4"/>
+    <circle class="coil" cx="96" cy="0" r="11.4"/>
+    <circle class="coil" cx="120" cy="0" r="11.4"/>
+    <circle class="coil" cx="144" cy="0" r="11.4"/>
+    <circle class="coil" cx="168" cy="0" r="11.4"/>
+    <circle class="coil" cx="192" cy="0" r="11.4"/>
+    <circle class="coil" cx="216" cy="0" r="11.4"/>
+    <circle class="coil" cx="240" cy="0" r="11.4"/>
+    <circle class="coil" cx="0" cy="24" r="11.4"/>
+    <circle class="coil" cx="24" cy="24" r="11.4"/>
+    <circle class="coil" cx="48" cy="24" r="11.4"/>
+    <circle class="coil" cx="72" cy="24" r="11.4"/>
+    <circle class="coil" cx="96" cy="24" r="11.4"/>
+    <circle class="coil" cx="120" cy="24" r="11.4"/>
+    <circle class="coil" cx="144" cy="24" r="11.4"/>
+    <circle class="coil" cx="168" cy="24" r="11.4"/>
+    <circle class="coil" cx="192" cy="24" r="11.4"/>
+    <circle class="coil" cx="216" cy="24" r="11.4"/>
+    <circle class="coil" cx="240" cy="24" r="11.4"/>
+    <circle class="coil" cx="0" cy="48" r="11.4"/>
+    <circle class="coil" cx="24" cy="48" r="11.4"/>
+    <circle class="coil" cx="48" cy="48" r="11.4"/>
+    <circle class="coil" cx="72" cy="48" r="11.4"/>
+    <circle class="coil" cx="96" cy="48" r="11.4"/>
+    <circle class="coil" cx="120" cy="48" r="11.4"/>
+    <circle class="coil" cx="144" cy="48" r="11.4"/>
+    <circle class="coil" cx="168" cy="48" r="11.4"/>
+    <circle class="coil" cx="192" cy="48" r="11.4"/>
+    <circle class="coil" cx="216" cy="48" r="11.4"/>
+    <circle class="coil" cx="240" cy="48" r="11.4"/>
+    <circle class="coil" cx="0" cy="72" r="11.4"/>
+    <circle class="coil" cx="24" cy="72" r="11.4"/>
+    <circle class="coil" cx="48" cy="72" r="11.4"/>
+    <circle class="coil" cx="72" cy="72" r="11.4"/>
+    <circle class="coil" cx="96" cy="72" r="11.4"/>
+    <circle class="coil" cx="120" cy="72" r="11.4"/>
+    <circle class="coil" cx="144" cy="72" r="11.4"/>
+    <circle class="coil" cx="168" cy="72" r="11.4"/>
+    <circle class="coil" cx="192" cy="72" r="11.4"/>
+    <circle class="coil" cx="216" cy="72" r="11.4"/>
+    <circle class="coil" cx="240" cy="72" r="11.4"/>
+    <circle class="coil" cx="0" cy="96" r="11.4"/>
+    <circle class="coil" cx="24" cy="96" r="11.4"/>
+    <circle class="coil" cx="48" cy="96" r="11.4"/>
+    <circle class="coil" cx="72" cy="96" r="11.4"/>
+    <circle class="coil" cx="96" cy="96" r="11.4"/>
+    <circle class="coil" cx="120" cy="96" r="11.4"/>
+    <circle class="coil" cx="144" cy="96" r="11.4"/>
+    <circle class="coil" cx="168" cy="96" r="11.4"/>
+    <circle class="coil" cx="192" cy="96" r="11.4"/>
+    <circle class="coil" cx="216" cy="96" r="11.4"/>
+    <circle class="coil" cx="240" cy="96" r="11.4"/>
+    <circle class="coil" cx="0" cy="120" r="11.4"/>
+    <circle class="coil" cx="24" cy="120" r="11.4"/>
+    <circle class="coil" cx="48" cy="120" r="11.4"/>
+    <circle class="coil" cx="72" cy="120" r="11.4"/>
+    <circle class="coil" cx="96" cy="120" r="11.4"/>
+    <circle class="coil" cx="120" cy="120" r="11.4"/>
+    <circle class="coil" cx="144" cy="120" r="11.4"/>
+    <circle class="coil" cx="168" cy="120" r="11.4"/>
+    <circle class="coil" cx="192" cy="120" r="11.4"/>
+    <circle class="coil" cx="216" cy="120" r="11.4"/>
+    <circle class="coil" cx="240" cy="120" r="11.4"/>
+    <circle class="coil" cx="0" cy="144" r="11.4"/>
+    <circle class="coil" cx="24" cy="144" r="11.4"/>
+    <circle class="coil" cx="48" cy="144" r="11.4"/>
+    <circle class="coil" cx="72" cy="144" r="11.4"/>
+    <circle class="coil" cx="96" cy="144" r="11.4"/>
+    <circle class="coil" cx="120" cy="144" r="11.4"/>
+    <circle class="coil" cx="144" cy="144" r="11.4"/>
+    <circle class="coil" cx="168" cy="144" r="11.4"/>
+    <circle class="coil" cx="192" cy="144" r="11.4"/>
+    <circle class="coil" cx="216" cy="144" r="11.4"/>
+    <circle class="coil" cx="240" cy="144" r="11.4"/>
+    <circle class="coil" cx="0" cy="168" r="11.4"/>
+    <circle class="coil" cx="24" cy="168" r="11.4"/>
+    <circle class="coil" cx="48" cy="168" r="11.4"/>
+    <circle class="coil" cx="72" cy="168" r="11.4"/>
+    <circle class="coil" cx="96" cy="168" r="11.4"/>
+    <circle class="coil" cx="120" cy="168" r="11.4"/>
+    <circle class="coil" cx="144" cy="168" r="11.4"/>
+    <circle class="coil" cx="168" cy="168" r="11.4"/>
+    <circle class="coil" cx="192" cy="168" r="11.4"/>
+    <circle class="coil" cx="216" cy="168" r="11.4"/>
+    <circle class="coil" cx="240" cy="168" r="11.4"/>
+    <circle class="coil" cx="0" cy="192" r="11.4"/>
+    <circle class="coil" cx="24" cy="192" r="11.4"/>
+    <circle class="coil" cx="48" cy="192" r="11.4"/>
+    <circle class="coil" cx="72" cy="192" r="11.4"/>
+    <circle class="coil" cx="96" cy="192" r="11.4"/>
+    <circle class="coil" cx="120" cy="192" r="11.4"/>
+    <circle class="coil" cx="144" cy="192" r="11.4"/>
+    <circle class="coil" cx="168" cy="192" r="11.4"/>
+    <circle class="coil" cx="192" cy="192" r="11.4"/>
+    <circle class="coil" cx="216" cy="192" r="11.4"/>
+    <circle class="coil" cx="240" cy="192" r="11.4"/>
+    <circle class="coil" cx="0" cy="216" r="11.4"/>
+    <circle class="coil" cx="24" cy="216" r="11.4"/>
+    <circle class="coil" cx="48" cy="216" r="11.4"/>
+    <circle class="coil" cx="72" cy="216" r="11.4"/>
+    <circle class="coil" cx="96" cy="216" r="11.4"/>
+    <circle class="coil" cx="120" cy="216" r="11.4"/>
+    <circle class="coil" cx="144" cy="216" r="11.4"/>
+    <circle class="coil" cx="168" cy="216" r="11.4"/>
+    <circle class="coil" cx="192" cy="216" r="11.4"/>
+    <circle class="coil" cx="216" cy="216" r="11.4"/>
+    <circle class="coil" cx="240" cy="216" r="11.4"/>
+    <circle class="coil" cx="0" cy="240" r="11.4"/>
+    <circle class="coil" cx="24" cy="240" r="11.4"/>
+    <circle class="coil" cx="48" cy="240" r="11.4"/>
+    <circle class="coil" cx="72" cy="240" r="11.4"/>
+    <circle class="coil" cx="96" cy="240" r="11.4"/>
+    <circle class="coil" cx="120" cy="240" r="11.4"/>
+    <circle class="coil" cx="144" cy="240" r="11.4"/>
+    <circle class="coil" cx="168" cy="240" r="11.4"/>
+    <circle class="coil" cx="192" cy="240" r="11.4"/>
+    <circle class="coil" cx="216" cy="240" r="11.4"/>
+    <circle class="coil" cx="240" cy="240" r="11.4"/>
+    <circle class="coil" cx="0" cy="264" r="11.4"/>
+    <circle class="coil" cx="24" cy="264" r="11.4"/>
+    <circle class="coil" cx="48" cy="264" r="11.4"/>
+    <circle class="coil" cx="72" cy="264" r="11.4"/>
+    <circle class="coil" cx="96" cy="264" r="11.4"/>
+    <circle class="coil" cx="120" cy="264" r="11.4"/>
+    <circle class="coil" cx="144" cy="264" r="11.4"/>
+    <circle class="coil" cx="168" cy="264" r="11.4"/>
+    <circle class="coil" cx="192" cy="264" r="11.4"/>
+    <circle class="coil" cx="216" cy="264" r="11.4"/>
+    <circle class="coil" cx="240" cy="264" r="11.4"/>
+    <circle class="coil" cx="0" cy="288" r="11.4"/>
+    <circle class="coil" cx="24" cy="288" r="11.4"/>
+    <circle class="coil" cx="48" cy="288" r="11.4"/>
+    <circle class="coil" cx="72" cy="288" r="11.4"/>
+    <circle class="coil" cx="96" cy="288" r="11.4"/>
+    <circle class="coil" cx="120" cy="288" r="11.4"/>
+    <circle class="coil" cx="144" cy="288" r="11.4"/>
+    <circle class="coil" cx="168" cy="288" r="11.4"/>
+    <circle class="coil" cx="192" cy="288" r="11.4"/>
+    <circle class="coil" cx="216" cy="288" r="11.4"/>
+    <circle class="coil" cx="240" cy="288" r="11.4"/>
+    <circle class="coil" cx="0" cy="312" r="11.4"/>
+    <circle class="coil" cx="24" cy="312" r="11.4"/>
+    <circle class="coil" cx="48" cy="312" r="11.4"/>
+    <circle class="coil" cx="72" cy="312" r="11.4"/>
+    <circle class="coil" cx="96" cy="312" r="11.4"/>
+    <circle class="coil" cx="120" cy="312" r="11.4"/>
+    <circle class="coil" cx="144" cy="312" r="11.4"/>
+    <circle class="coil" cx="168" cy="312" r="11.4"/>
+    <circle class="coil" cx="192" cy="312" r="11.4"/>
+    <circle class="coil" cx="216" cy="312" r="11.4"/>
+    <circle class="coil" cx="240" cy="312" r="11.4"/>
+    <circle class="coil" cx="0" cy="336" r="11.4"/>
+    <circle class="coil" cx="24" cy="336" r="11.4"/>
+    <circle class="coil" cx="48" cy="336" r="11.4"/>
+    <circle class="coil" cx="72" cy="336" r="11.4"/>
+    <circle class="coil" cx="96" cy="336" r="11.4"/>
+    <circle class="coil" cx="120" cy="336" r="11.4"/>
+    <circle class="coil" cx="144" cy="336" r="11.4"/>
+    <circle class="coil" cx="168" cy="336" r="11.4"/>
+    <circle class="coil" cx="192" cy="336" r="11.4"/>
+    <circle class="coil" cx="216" cy="336" r="11.4"/>
+    <circle class="coil" cx="240" cy="336" r="11.4"/>
+    <circle class="coil" cx="0" cy="360" r="11.4"/>
+    <circle class="coil" cx="24" cy="360" r="11.4"/>
+    <circle class="coil" cx="48" cy="360" r="11.4"/>
+    <circle class="coil" cx="72" cy="360" r="11.4"/>
+    <circle class="coil" cx="96" cy="360" r="11.4"/>
+    <circle class="coil" cx="120" cy="360" r="11.4"/>
+    <circle class="coil" cx="144" cy="360" r="11.4"/>
+    <circle class="coil" cx="168" cy="360" r="11.4"/>
+    <circle class="coil" cx="192" cy="360" r="11.4"/>
+    <circle class="coil" cx="216" cy="360" r="11.4"/>
+    <circle class="coil" cx="240" cy="360" r="11.4"/>
+    <circle class="coil" cx="0" cy="384" r="11.4"/>
+    <circle class="coil" cx="24" cy="384" r="11.4"/>
+    <circle class="coil" cx="48" cy="384" r="11.4"/>
+    <circle class="coil" cx="72" cy="384" r="11.4"/>
+    <circle class="coil" cx="96" cy="384" r="11.4"/>
+    <circle class="coil" cx="120" cy="384" r="11.4"/>
+    <circle class="coil" cx="144" cy="384" r="11.4"/>
+    <circle class="coil" cx="168" cy="384" r="11.4"/>
+    <circle class="coil" cx="192" cy="384" r="11.4"/>
+    <circle class="coil" cx="216" cy="384" r="11.4"/>
+    <circle class="coil" cx="240" cy="384" r="11.4"/>
+    <circle class="coil" cx="0" cy="408" r="11.4"/>
+    <circle class="coil" cx="24" cy="408" r="11.4"/>
+    <circle class="coil" cx="48" cy="408" r="11.4"/>
+    <circle class="coil" cx="72" cy="408" r="11.4"/>
+    <circle class="coil" cx="96" cy="408" r="11.4"/>
+    <circle class="coil" cx="120" cy="408" r="11.4"/>
+    <circle class="coil" cx="144" cy="408" r="11.4"/>
+    <circle class="coil" cx="168" cy="408" r="11.4"/>
+    <circle class="coil" cx="192" cy="408" r="11.4"/>
+    <circle class="coil" cx="216" cy="408" r="11.4"/>
+    <circle class="coil" cx="240" cy="408" r="11.4"/>
+    <circle class="coil" cx="0" cy="432" r="11.4"/>
+    <circle class="coil" cx="24" cy="432" r="11.4"/>
+    <circle class="coil" cx="48" cy="432" r="11.4"/>
+    <circle class="coil" cx="72" cy="432" r="11.4"/>
+    <circle class="coil" cx="96" cy="432" r="11.4"/>
+    <circle class="coil" cx="120" cy="432" r="11.4"/>
+    <circle class="coil" cx="144" cy="432" r="11.4"/>
+    <circle class="coil" cx="168" cy="432" r="11.4"/>
+    <circle class="coil" cx="192" cy="432" r="11.4"/>
+    <circle class="coil" cx="216" cy="432" r="11.4"/>
+    <circle class="coil" cx="240" cy="432" r="11.4"/>
+    <circle class="coil" cx="0" cy="456" r="11.4"/>
+    <circle class="coil" cx="24" cy="456" r="11.4"/>
+    <circle class="coil" cx="48" cy="456" r="11.4"/>
+    <circle class="coil" cx="72" cy="456" r="11.4"/>
+    <circle class="coil" cx="96" cy="456" r="11.4"/>
+    <circle class="coil" cx="120" cy="456" r="11.4"/>
+    <circle class="coil" cx="144" cy="456" r="11.4"/>
+    <circle class="coil" cx="168" cy="456" r="11.4"/>
+    <circle class="coil" cx="192" cy="456" r="11.4"/>
+    <circle class="coil" cx="216" cy="456" r="11.4"/>
+    <circle class="coil" cx="240" cy="456" r="11.4"/>
+    <circle class="coil" cx="0" cy="480" r="11.4"/>
+    <circle class="coil" cx="24" cy="480" r="11.4"/>
+    <circle class="coil" cx="48" cy="480" r="11.4"/>
+    <circle class="coil" cx="72" cy="480" r="11.4"/>
+    <circle class="coil" cx="96" cy="480" r="11.4"/>
+    <circle class="coil" cx="120" cy="480" r="11.4"/>
+    <circle class="coil" cx="144" cy="480" r="11.4"/>
+    <circle class="coil" cx="168" cy="480" r="11.4"/>
+    <circle class="coil" cx="192" cy="480" r="11.4"/>
+    <circle class="coil" cx="216" cy="480" r="11.4"/>
+    <circle class="coil" cx="240" cy="480" r="11.4"/>
+    <circle class="coil" cx="0" cy="504" r="11.4"/>
+    <circle class="coil" cx="24" cy="504" r="11.4"/>
+    <circle class="coil" cx="48" cy="504" r="11.4"/>
+    <circle class="coil" cx="72" cy="504" r="11.4"/>
+    <circle class="coil" cx="96" cy="504" r="11.4"/>
+    <circle class="coil" cx="120" cy="504" r="11.4"/>
+    <circle class="coil" cx="144" cy="504" r="11.4"/>
+    <circle class="coil" cx="168" cy="504" r="11.4"/>
+    <circle class="coil" cx="192" cy="504" r="11.4"/>
+    <circle class="coil" cx="216" cy="504" r="11.4"/>
+    <circle class="coil" cx="240" cy="504" r="11.4"/>
+    <line x1="24" y1="24" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="48" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="24" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="48" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="96" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="72" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="120" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="192" y1="96" x2="192" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="0" y1="192" x2="0" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="168" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="144" y1="168" x2="144" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="240" y1="144" x2="240" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="24" y1="216" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="240" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="264" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="240" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="312" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="336" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="288" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="192" y1="336" x2="192" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="0" y1="384" x2="0" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="360" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="144" y1="408" x2="144" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="240" y1="384" x2="240" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="24" y1="456" x2="24" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="72" y1="432" x2="72" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="168" y1="432" x2="168" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="408" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="48" y1="480" x2="48" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="96" y1="504" x2="96" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="120" y1="480" x2="120" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <line x1="216" y1="504" x2="216" y2="522" stroke="#d9822b" stroke-width="0.7" opacity="0.38"/>
+    <use href="#spk50" x="24" y="24"/>
+    <use href="#spk50" x="72" y="48"/>
+    <use href="#spk50" x="168" y="24"/>
+    <use href="#spk50" x="216" y="48"/>
+    <use href="#spk50" x="48" y="96"/>
+    <use href="#spk50" x="96" y="72"/>
+    <use href="#spk50" x="120" y="120"/>
+    <use href="#spk50" x="192" y="96"/>
+    <use href="#spk50" x="0" y="192"/>
+    <use href="#spk50" x="120" y="168"/>
+    <use href="#spk50" x="144" y="168"/>
+    <use href="#spk50" x="240" y="144"/>
+    <use href="#spk50" x="24" y="216"/>
+    <use href="#spk50" x="72" y="240"/>
+    <use href="#spk50" x="168" y="264"/>
+    <use href="#spk50" x="216" y="240"/>
+    <use href="#spk50" x="48" y="312"/>
+    <use href="#spk50" x="96" y="336"/>
+    <use href="#spk50" x="120" y="288"/>
+    <use href="#spk50" x="192" y="336"/>
+    <use href="#spk50" x="0" y="384"/>
+    <use href="#spk50" x="120" y="360"/>
+    <use href="#spk50" x="144" y="408"/>
+    <use href="#spk50" x="240" y="384"/>
+    <use href="#spk50" x="24" y="456"/>
+    <use href="#spk50" x="72" y="432"/>
+    <use href="#spk50" x="168" y="432"/>
+    <use href="#spk50" x="216" y="408"/>
+    <use href="#spk50" x="48" y="480"/>
+    <use href="#spk50" x="96" y="504"/>
+    <use href="#spk50" x="120" y="480"/>
+    <use href="#spk50" x="216" y="504"/>
+  </g>
+  <rect x="658" y="694" width="56" height="14" rx="3" fill="#0d1116" stroke="#4dd0e1" stroke-width="1"/>
+
+  <rect x="916" y="82" width="208" height="644" rx="10" fill="#131920" stroke="#263340"/>
+  <text class="hdr" x="1020" y="112" text-anchor="middle">Zoom en 1 aro</text>
+  <text class="note" x="1020" y="130" text-anchor="middle">(aro Bonnell = 80 mm)</text>
+
+  <g transform="translate(1020, 265)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#90a4ae" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#455a64" stroke-width="1" stroke-dasharray="4,4"/>
+    <circle cx="0" cy="0" r="28.8" fill="url(#mylar36)" stroke="#f1f5f9" stroke-width="2"/>
+    <circle cx="0" cy="0" r="10.5" fill="none" stroke="#d9822b" stroke-width="2.2"/>
+    <line x1="-28.8" y1="80" x2="28.8" y2="80" stroke="#fbbf24" stroke-width="1.5"/>
+    <text class="mono" x="0" y="96" text-anchor="middle">36 mm</text>
+    <text class="note" x="0" y="112" text-anchor="middle">20% del área del aro</text>
+  </g>
+
+  <g transform="translate(1020, 525)">
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#90a4ae" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#455a64" stroke-width="1" stroke-dasharray="4,4"/>
+    <circle cx="0" cy="0" r="40" fill="url(#mylar36)" stroke="#f1f5f9" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="14.5" fill="none" stroke="#d9822b" stroke-width="2.4"/>
+    <line x1="-40" y1="80" x2="40" y2="80" stroke="#fbbf24" stroke-width="1.5"/>
+    <text class="mono" x="0" y="96" text-anchor="middle">50 mm</text>
+    <text class="note" x="0" y="112" text-anchor="middle">39% del área del aro</text>
+  </g>
+</svg>

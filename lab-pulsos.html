@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laboratorio Ultra Fácil · Reconstruir WAVs con Pulsos (1-Bit → 32 Parlantes)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1014;
+      --surface: #131920;
+      --surface-2: #19222c;
+      --border: #263340;
+      --border-hi: #3c5064;
+      --text: #edf2f7;
+      --muted: #94a3b8;
+      --accent: #f59e42;
+      --accent-dim: rgba(245, 158, 66, 0.16);
+      --cyan: #4dd0e1;
+      --cyan-dim: rgba(77, 208, 225, 0.14);
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.16);
+      --red: #fb7185;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100dvh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, a.btn-link {
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    button:hover, a.btn-link:hover { border-color: var(--border-hi); }
+
+    .btn-listen {
+      background: var(--accent);
+      color: #0d1014;
+      border-color: var(--accent);
+      font-weight: 700;
+      padding: 8px 18px;
+    }
+
+    .btn-listen:hover { background: #ffad56; border-color: #ffad56; }
+
+    .btn-listen.on {
+      background: var(--green-dim);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Global WAV Bar */
+    .wav-bar-wrap {
+      background: #0f151b;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .wav-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wav-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .wav-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .sample-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      background: var(--surface);
+    }
+
+    .sample-btn.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .btn-upload {
+      border-style: dashed;
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(245, 158, 66, 0.08);
+      font-weight: 600;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-upload:hover {
+      background: rgba(245, 158, 66, 0.16);
+      border-color: #ffad56;
+    }
+
+    .wav-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px;
+      background: #0a0e12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .ab-compare {
+      display: inline-flex;
+      background: #090d11;
+      border: 1px solid var(--border-hi);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .ab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .ab-btn:hover { color: var(--text); }
+
+    .ab-btn.active-orig {
+      background: var(--green-dim);
+      color: var(--green);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .ab-btn.active-pulse {
+      background: var(--accent);
+      color: #0d1014;
+      font-weight: 700;
+    }
+
+    .btn-play-pause {
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 18px;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 20px 30px;
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Station List */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 6px 4px;
+    }
+
+    .group-label.b { color: var(--accent); }
+
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .st-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .st-btn .st-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .st-btn .st-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .st-btn .st-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .st-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .st-btn.active .st-num,
+    .st-btn.active .st-name {
+      color: var(--accent);
+    }
+
+    /* Main Stage Card */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .analogy-box {
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(90deg, rgba(245, 158, 66, 0.09), transparent 70%);
+    }
+
+    .analogy-box .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .analogy-box h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .analogy-box p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #d6e0ea;
+    }
+
+    .canvas-card {
+      padding: 12px;
+      background: #0a0e12;
+      position: relative;
+    }
+
+    #labCanvas {
+      width: 100%;
+      height: 315px;
+      display: block;
+      border-radius: 8px;
+      cursor: default;
+      touch-action: none;
+    }
+
+    .canvas-badge {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      background: rgba(12, 16, 20, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      pointer-events: none;
+    }
+
+    .canvas-badge.orig-mode {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    /* Controls Panel */
+    .controls-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ab-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .chip.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .sliders-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .ctrl {
+      background: #0f141a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .ctrl-top label {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: #dbe4ee;
+    }
+
+    .ctrl-top output {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ctrl .micro-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .action-row {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 13px;
+      background: rgba(245, 158, 66, 0.08);
+      border: 1px solid rgba(245, 158, 66, 0.35);
+      border-radius: 9px;
+    }
+
+    .action-row.visible { display: flex; }
+
+    .btn-export {
+      background: var(--accent);
+      color: #0d1014;
+      border-color: var(--accent);
+      font-weight: 700;
+      padding: 8px 14px;
+    }
+
+    .btn-export:hover { background: #ffad56; border-color: #ffad56; }
+
+    .btn-export-alt {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 600;
+      padding: 8px 14px;
+    }
+
+    .export-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .try-box {
+      background: rgba(77, 208, 225, 0.07);
+      border: 1px solid rgba(77, 208, 225, 0.28);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 13px;
+      color: #cfe9ee;
+    }
+
+    .try-box strong { color: var(--cyan); }
+
+    /* Collapsible ESP32 Box */
+    details.esp-box {
+      background: #0e1318;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    details.esp-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details.esp-box summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 12px;
+      transition: transform 0.15s;
+    }
+
+    details.esp-box[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    details.esp-box[open] summary {
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    details.esp-box p {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    details.esp-box pre {
+      margin: 0;
+      padding: 10px 12px;
+      background: #080b0e;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #93c5fd;
+      overflow-x: auto;
+    }
+
+    /* Drag & Drop Overlay */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 18, 0.88);
+      border: 3px dashed var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .drop-overlay.show { display: flex; }
+
+    .drop-overlay span {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface);
+      padding: 18px 28px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>LABORATORIO DE SAMPLEO CON PULSOS · RECONSTRUIR WAVs EN 1-BIT</h1>
+      <p>Cargá cualquier WAV (o usá los 3 clips) y escuchá cómo 8 técnicas lo reconstruyen solo con golpes de 0 y 1</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn-link" href="./index.html">Editor 2D</a>
+      <a class="btn-link" href="./gallery3d.html">Galería 3D</a>
+      <button id="btnListen" class="btn-listen" type="button">▶ ESCUCHAR WAV</button>
+    </div>
+  </header>
+
+  <section class="wav-bar-wrap" aria-label="Fuente de audio WAV y comparador A/B">
+    <div class="wav-bar">
+      <div class="wav-group">
+        <span class="wav-label">WAV activo:</span>
+        <button class="sample-btn active" data-sample="voice" type="button">Voz (Formantes)</button>
+        <button class="sample-btn" data-sample="melody" type="button">Melodía Suave (Fade)</button>
+        <button class="sample-btn" data-sample="drums" type="button">Ritmo / Transitorios</button>
+        <button id="btnUploadWav" class="btn-upload" type="button">↑ Subir mi .WAV / .MP3</button>
+        <input id="wavFileInput" type="file" accept="audio/*" hidden />
+        <span id="wavStatus" class="wav-status">Voz · 2.6 s</span>
+      </div>
+
+      <div class="wav-group">
+        <button id="btnPlayPause" class="btn-play-pause" type="button">❚❚ Pausar</button>
+        <div class="ab-compare" role="group" aria-label="Comparador Original vs Pulsos">
+          <button id="btnBypassOrig" class="ab-btn" type="button">A · WAV Original</button>
+          <button id="btnBypassPulse" class="ab-btn active-pulse" type="button">B · Pulsos (1-Bit)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="group-label">Bloque A · 1 Parlante (1-Bit / C64)</div>
+        <div class="station-list" id="listA"></div>
+      </div>
+      <div>
+        <div class="group-label b">Bloque B · 32 Parlantes en el Aire</div>
+        <div class="station-list" id="listB"></div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <article class="card analogy-box">
+        <span class="badge" id="stBadge">BLOQUE A · ESTACIÓN 1</span>
+        <h2 id="stTitle">Cargando…</h2>
+        <p id="stAnalogy"></p>
+      </article>
+
+      <div class="card canvas-card">
+        <span class="canvas-badge" id="canvasBadge">Cámara lenta · WAV vs Pulsos</span>
+        <canvas id="labCanvas" width="900" height="315"></canvas>
+      </div>
+
+      <div class="card controls-grid">
+        <div class="ab-row" id="abRow"></div>
+        <div class="sliders-wrap" id="slidersWrap"></div>
+        <div class="action-row" id="actionRow"></div>
+        <div class="try-box" id="tryBox"></div>
+      </div>
+
+      <details class="esp-box" id="espBox">
+        <summary>¿Cómo pasa esto a tu ESP32-S3 + 32 parlantes?</summary>
+        <p id="espDesc"></p>
+        <pre id="espCode"></pre>
+      </details>
+    </section>
+  </main>
+
+  <div id="dropOverlay" class="drop-overlay">
+    <span>Soltá tu archivo .WAV o .MP3 para reconstruirlo con pulsos</span>
+  </div>
+
+  <script type="module" src="./lab-pulsos.js"></script>
+</body>
+</html>
