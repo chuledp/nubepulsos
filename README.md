@@ -65,6 +65,15 @@ El hardware de pulsos `0/1` es **el mismo** tanto para nubes granulares espacial
 
 ---
 
+## Notas de física real y salvaguardas (validación en banco)
+
+- **Regla obligatoria de firmware (bits en `0` en reposo):** cuando no haya pulsos ni audio activo, enviar siempre `0x00000000` (y mantener `OE#` con pull-up de `10 kΩ` al boot). Si los 8 canales de un `ULN2803AP` quedaran trabados en `HIGH` continuo (`174 mA × 8`), el encapsulado DIP-18 disiparía `~1,4 W` y calentaría; en `0` el consumo es `0 mA` y los chips trabajan fríos.
+- **Expectativa acústica honesta (estética lo-fi / filtro peine):** al distribuir 32 fuentes en `1,88 m`, las diferencias de fase en agudos producen *comb filtering* real. La pieza **no busca fidelidad Hi-Fi**, sino textura espacial lo-fi, nubes granulares de pulsos y espectros crudos coloreados por la sala y la posición del oyente.
+- **Test térmico y de volumen en protoboard:** un solo Mylar `36 mm` con `R = 15 Ω` suena suave (`~0,12–0,24 W`, tipo radio de bolsillo); el cuerpo real aparece al sumar `8 → 32` parlantes. Validar temperatura con el dedo en el `ULN2803AP` y en las resistencias de `15 Ω` durante 5 minutos antes de escalar a 32.
+- **¿Y si después se pasa a `PAM8403` (Clase D)?** El `PAM8403` suma salida AC real en puente H (sin DC ni calor en resistencia) y permite mover parlantes más grandes (`3W`), pero requiere 16 placas + divisores de entrada para 32 canales y agrega piso de ruido/hiss en reposo; el `ULN2803AP` en `0` mantiene silencio absoluto.
+
+---
+
 ## Referencias técnicas exploradas en el diseño
 - **Jürgen Wothke (WebSID / Tiny'R'Sid):** técnicas C64 SID *digi-samples* (`$D418` 4-bit, `test-bit` 1-bit, PWM Digi, Ring Mod XOR).
 - **Pex "Mahoney" Tufvesson (2014):** *Musik Run/Stop* — tabla de calibración `LUT[256]` con pesos no uniformes.
