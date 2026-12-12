@@ -22,11 +22,19 @@ La pieza explora la **cuantización moviéndose en el espacio**: cada parlante e
 | **Laboratorio de Sampleo con Pulsos** | [`lab-pulsos.html`](lab-pulsos.html) | 8 estaciones didácticas que reconstruyen cualquier `.WAV`/`.MP3` usando solo `0/1` (Test-Bit 1-Bit, PWM Digi C64, Sigma-Delta PDM, DAC Espacial `$D418 → 32`, Híbrido Espacio×Tiempo 7–8 bits, Mahoney 4 resistencias, Espectrograma + Glitch VIC S.A.M., y Pianola `.c32` con **exportación binaria `.c32` y `.h`**). |
 
 <p align="center">
-  <img src="docs/images/simulador_galeria_3d.png" alt="Galería 3D Three.js" width="48%" />
-  <img src="docs/images/lab_pulsos_wav.png" alt="Laboratorio de Pulsos — Pianola .c32" width="48%" />
+  <img src="docs/images/galeria-3d/01_3d_vertical_encuadre_foto.png" alt="Galería 3D Three.js — Vertical" width="48%" />
+  <img src="docs/images/galeria-3d/05_3d_horizontal_230m_desde_abajo.png" alt="Galería 3D Three.js — Horizontal 2,30m desde abajo" width="48%" />
 </p>
 
+<p align="center">
+  <img src="docs/images/interfaz-2d/01_2d_modo1_nube_pulsos.png" alt="Interfaz de Sonido 2D — Nube de Pulsos" width="48%" />
+  <img src="docs/images/lab-pulsos/04_lab_estacion08_pianola_c32.png" alt="Laboratorio de Pulsos — Pianola .c32" width="48%" />
+</p>
+
+> 🖼️ **[Ver Galería Visual Completa (`docs/GALERIA.md`)](docs/GALERIA.md)** — **39 imágenes + 3 diagramas SVG** (todos los ángulos 3D, los 3 modos de la interfaz 2D, las estaciones del Lab de Pulsos, los 14 renders del colchón y los 13 estudios conceptuales previos).
+
 ### 2. Documentación técnica y planos (`docs/`)
+- **[Galería Visual Completa (`docs/GALERIA.md`)](docs/GALERIA.md):** catálogo completo con todas las imágenes del dispositivo, ángulos de cámara 3D, interfaces 2D/Lab y evolución conceptual.
 - **[Plan Maestro de Construcción (`docs/plan_construccion_colchon_32.md`)](docs/plan_construccion_colchon_32.md):** arquitectura completa, mapa de pines ESP32-S3, BOM en Argentina, cálculo térmico y 6 fases paso a paso (de 1 parlante en protoboard hasta los 32 en sala).
 - **Diagramas vectoriales:**
   - [`docs/circuito_8_parlantes.svg`](docs/circuito_8_parlantes.svg) — Módulo base de 8 parlantes (`74HC595` + `ULN2803A`).
